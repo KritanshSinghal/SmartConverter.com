@@ -795,8 +795,11 @@ import Footer from '../components/Footer.astro';
 		link.addEventListener('click', (e) => {
 			e.preventDefault();
 			const href = link.getAttribute('href');
-			if (href && href.startsWith('#')) {
-				selectTab(href.substring(1));
+			if (href) {
+				const hashIndex = href.indexOf('#');
+				if (hashIndex !== -1) {
+					selectTab(href.substring(hashIndex + 1));
+				}
 			}
 		});
 	});
