@@ -1,11 +1,818 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Header from '../components/Header.astro';
+import Workspace from '../components/Workspace.astro';
+import Footer from '../components/Footer.astro';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Smart Converter — Free Online File Converter Suite" description="Lightning-fast browser-based conversions. Convert images, audio, video, PDFs, and currency instantly in your browser with zero remote uploads.">
+	<Header />
+
+	<!-- Atmospheric Mesh Gradient Backdrop -->
+	<div class="relative w-full overflow-hidden min-h-[520px] bg-canvas border-b border-hairline flex flex-col items-center justify-center py-2xl transition-colors duration-200">
+		<div class="absolute inset-0 pointer-events-none overflow-hidden select-none">
+			<!-- Mesh stop 1 -->
+			<div class="absolute -top-[20%] -left-[10%] w-[60%] h-[80%] rounded-full bg-[var(--gradient-stop-1)] blur-[100px] animate-mesh-1"></div>
+			<!-- Mesh stop 2 -->
+			<div class="absolute -top-[10%] -right-[15%] w-[55%] h-[75%] rounded-full bg-[var(--gradient-stop-2)] blur-[100px] animate-mesh-2"></div>
+			<!-- Mesh stop 3 -->
+			<div class="absolute top-[40%] left-[20%] w-[50%] h-[70%] rounded-full bg-[var(--gradient-stop-3)] blur-[110px] animate-mesh-1"></div>
+			<!-- Mesh stop 4 -->
+			<div class="absolute top-[20%] right-[30%] w-[45%] h-[65%] rounded-full bg-[var(--gradient-stop-4)] blur-[90px] animate-mesh-2"></div>
+		</div>
+
+		<!-- Hero Content Area -->
+		<div class="relative z-10 mx-auto max-w-[1000px] text-center px-lg flex flex-col items-center">
+			<!-- Announcement Badge -->
+			<div class="inline-flex items-center gap-xs px-sm py-xxs mb-lg bg-canvas-soft border border-hairline rounded-full shadow-level1 select-none">
+				<span class="inline-block px-xxs py-[1px] bg-link-bg-soft text-link font-mono text-[9px] uppercase font-bold rounded-pill">New</span>
+				<span class="text-[11px] font-sans text-body">100% client-side MP3 & Video encoding</span>
+			</div>
+
+			<!-- Headline -->
+			<h1 class="text-3xl md:text-5xl font-sans font-semibold tracking-[-1.5px] md:tracking-[-2.4px] leading-tight text-ink mb-md px-xxs">
+				File conversion, <br class="hidden sm:inline" />engineered for developers.
+			</h1>
+
+			<!-- Subtitle -->
+			<p class="text-sm md:text-lg font-sans text-body font-normal leading-relaxed max-w-[640px] mb-2xl">
+				Lightning-fast, private, local-first file processing. 
+				No server uploads, no data harvesting, no quality loss. 100% secure.
+			</p>
+
+			<!-- CTA Buttons -->
+			<div class="flex flex-col sm:flex-row items-center gap-md">
+				<a href="#workspace" class="w-full sm:w-auto h-11 px-xl bg-primary text-on-primary text-xs font-semibold rounded-pill hover:opacity-90 flex items-center justify-center transition-all duration-200">
+					Launch Workspace
+				</a>
+			</div>
+		</div>
+	</div>
+
+	<!-- Dashboard Tools Directory Grid -->
+	<section class="w-full py-2xl bg-canvas-soft border-b border-hairline transition-colors duration-200">
+		<div class="mx-auto max-w-[1200px] px-lg md:px-xl">
+			<div class="text-center md:text-left mb-xl">
+				<h2 class="text-xs font-mono font-medium text-mute uppercase tracking-widest mb-xxs">File Directory</h2>
+				<p class="text-xl font-sans font-semibold text-ink tracking-tight">Available local compiler modules.</p>
+			</div>
+
+			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg">
+				<!-- Card 1: Image -->
+				<button data-goto-tab="image" class="tool-card group text-left bg-canvas border border-hairline hover:border-hairline-strong rounded-md p-lg shadow-level2 hover:shadow-level3 cursor-pointer transition-all duration-200">
+					<div class="flex items-center justify-between mb-sm">
+						<svg class="h-6 w-6 text-zinc-400 group-hover:text-zinc-600 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375 0 11-.75 0 .375 0 01.75 0z" />
+						</svg>
+						<span class="text-[10px] font-mono text-emerald-500 uppercase font-semibold">Active</span>
+					</div>
+					<h3 class="text-sm font-semibold text-ink mb-xxs">Image Converter</h3>
+					<p class="text-xs text-body">Convert, compress, and resize JPEG, PNG, WebP, and AVIF client-side.</p>
+				</button>
+
+				<!-- Card 2: Audio -->
+				<button data-goto-tab="audio" class="tool-card group text-left bg-canvas border border-hairline hover:border-hairline-strong rounded-md p-lg shadow-level2 hover:shadow-level3 cursor-pointer transition-all duration-200">
+					<div class="flex items-center justify-between mb-sm">
+						<svg class="h-6 w-6 text-zinc-400 group-hover:text-zinc-600 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+						</svg>
+						<span class="text-[10px] font-mono text-emerald-500 uppercase font-semibold">Active</span>
+					</div>
+					<h3 class="text-sm font-semibold text-ink mb-xxs">Audio Converter</h3>
+					<p class="text-xs text-body">Encode WAV to MP3 using lamejs inside Web Workers. Zero server latency.</p>
+				</button>
+
+				<!-- Card 3: Video -->
+				<button data-goto-tab="video" class="tool-card group text-left bg-canvas border border-hairline hover:border-hairline-strong rounded-md p-lg shadow-level2 hover:shadow-level3 cursor-pointer transition-all duration-200">
+					<div class="flex items-center justify-between mb-sm">
+						<svg class="h-6 w-6 text-zinc-400 group-hover:text-zinc-600 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-2.36a.75.75 0 011.08.67v8.58a.75.75 0 01-1.08.67l-4.72-2.36M4.5 18.75h11.25a2.25 2.25 0 002.25-2.25V7.5a2.25 2.25 0 00-2.25-2.25H4.5A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" />
+						</svg>
+						<span class="text-[10px] font-mono text-emerald-500 uppercase font-semibold">Active</span>
+					</div>
+					<h3 class="text-sm font-semibold text-ink mb-xxs">Video Converter</h3>
+					<p class="text-xs text-body">Convert MP4 clips into animated GIFs or extract high fidelity MP3 audio track.</p>
+				</button>
+
+				<!-- Card 4: PDF -->
+				<button data-goto-tab="pdf" class="tool-card group text-left bg-canvas border border-hairline hover:border-hairline-strong rounded-md p-lg shadow-level2 hover:shadow-level3 cursor-pointer transition-all duration-200">
+					<div class="flex items-center justify-between mb-sm">
+						<svg class="h-6 w-6 text-zinc-400 group-hover:text-zinc-600 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+						</svg>
+						<span class="text-[10px] font-mono text-emerald-500 uppercase font-semibold">Active</span>
+					</div>
+					<h3 class="text-sm font-semibold text-ink mb-xxs">PDF Compiler</h3>
+					<p class="text-xs text-body">Merge drag-and-drop image folders into single or multi-page PDF documents.</p>
+				</button>
+
+				<!-- Card 5: Currency -->
+				<button data-goto-tab="currency" class="tool-card group text-left bg-canvas border border-hairline hover:border-hairline-strong rounded-md p-lg shadow-level2 hover:shadow-level3 cursor-pointer transition-all duration-200">
+					<div class="flex items-center justify-between mb-sm">
+						<svg class="h-6 w-6 text-zinc-400 group-hover:text-zinc-600 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.251-.251a1.5 1.5 0 012.06 0l2.308 2.308a1.5 1.5 0 002.06 0l.251-.251M12 6a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 12a1.5 1.5 0 100 3 1.5 1.5 0 000-3z" />
+						</svg>
+						<span class="text-[10px] font-mono text-emerald-500 uppercase font-semibold">Active</span>
+					</div>
+					<h3 class="text-sm font-semibold text-ink mb-xxs">Currency Exchange</h3>
+					<p class="text-xs text-body">Calculate live exchange rates and display interactive trend sparklines.</p>
+				</button>
+			</div>
+		</div>
+	</section>
+
+	<!-- Resources & Info Section -->
+	<section class="w-full py-xl bg-canvas border-b border-hairline transition-colors duration-200">
+		<div class="mx-auto max-w-[1200px] px-lg md:px-xl">
+			<div class="text-center md:text-left mb-lg">
+				<h2 class="text-xs font-mono font-medium text-mute uppercase tracking-widest mb-xxs">Site Resources</h2>
+				<p class="text-xl font-sans font-semibold text-ink tracking-tight">Learn more about the application.</p>
+			</div>
+
+			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg">
+				<!-- Card 1: About -->
+				<a href="/about" class="group bg-canvas-soft border border-hairline hover:border-hairline-strong rounded-md p-md shadow-level2 hover:shadow-level3 transition-all duration-200 flex flex-col justify-between min-h-[120px]">
+					<div>
+						<h3 class="text-xs font-mono font-semibold text-ink uppercase tracking-wider mb-xxs group-hover:text-link transition-colors">About Us</h3>
+						<p class="text-[11px] text-body leading-normal">Explore our engineering stack, our local-first vision, and open source compiler modules.</p>
+					</div>
+					<span class="text-[10px] font-mono text-link group-hover:underline pt-sm flex items-center gap-xxs">
+						Read details &rarr;
+					</span>
+				</a>
+
+				<!-- Card 2: Contact -->
+				<a href="/contact" class="group bg-canvas-soft border border-hairline hover:border-hairline-strong rounded-md p-md shadow-level2 hover:shadow-level3 transition-all duration-200 flex flex-col justify-between min-h-[120px]">
+					<div>
+						<h3 class="text-xs font-mono font-semibold text-ink uppercase tracking-wider mb-xxs group-hover:text-link transition-colors">Contact Us</h3>
+						<p class="text-[11px] text-body leading-normal">Submit bug reports, feature requests, or technical custom integration questions.</p>
+					</div>
+					<span class="text-[10px] font-mono text-link group-hover:underline pt-sm flex items-center gap-xxs">
+						Get in touch &rarr;
+					</span>
+				</a>
+
+				<!-- Card 3: Privacy -->
+				<a href="/privacy" class="group bg-canvas-soft border border-hairline hover:border-hairline-strong rounded-md p-md shadow-level2 hover:shadow-level3 transition-all duration-200 flex flex-col justify-between min-h-[120px]">
+					<div>
+						<h3 class="text-xs font-mono font-semibold text-ink uppercase tracking-wider mb-xxs group-hover:text-link transition-colors">Privacy Policy</h3>
+						<p class="text-[11px] text-body leading-normal">See why browser memory file processing guarantees that your data stays on your machine.</p>
+					</div>
+					<span class="text-[10px] font-mono text-link group-hover:underline pt-sm flex items-center gap-xxs">
+						View policy &rarr;
+					</span>
+				</a>
+
+				<!-- Card 4: Terms -->
+				<a href="/terms" class="group bg-canvas-soft border border-hairline hover:border-hairline-strong rounded-md p-md shadow-level2 hover:shadow-level3 transition-all duration-200 flex flex-col justify-between min-h-[120px]">
+					<div>
+						<h3 class="text-xs font-mono font-semibold text-ink uppercase tracking-wider mb-xxs group-hover:text-link transition-colors">Terms & Conditions</h3>
+						<p class="text-[11px] text-body leading-normal">Read our license details, browser compatibility guidelines, and hardware disclaimers.</p>
+					</div>
+					<span class="text-[10px] font-mono text-link group-hover:underline pt-sm flex items-center gap-xxs">
+						Read terms &rarr;
+					</span>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- Main Workspace Panel -->
+	<main id="workspace" class="w-full bg-canvas-soft py-xl flex-1 flex flex-col justify-center transition-colors duration-200 scroll-mt-[64px]">
+		<Workspace />
+	</main>
+
+	<!-- SEO Informational & Documentation Section -->
+	<section class="w-full bg-canvas border-t border-hairline py-3xl transition-colors duration-200">
+		<div class="mx-auto max-w-[900px] px-lg">
+			<!-- Section Header -->
+			<div class="text-center md:text-left mb-xl">
+				<h2 class="text-xs font-mono font-medium text-mute uppercase tracking-widest mb-xxs">Technical Documentation</h2>
+				<h3 class="text-2xl sm:text-3xl font-sans font-semibold text-ink tracking-tight">Smart Converter: Browser-Based Local Processing Engine</h3>
+			</div>
+
+			<!-- Main Copy -->
+			<div class="space-y-lg text-sm text-body leading-relaxed">
+				<p>
+					Welcome to <strong>Smart Converter</strong>, the modern developer-focused <strong>online file converter</strong> and <strong>client-side converter</strong> engineered to perform format transformations entirely within your web browser. By utilizing modern web technologies like Web Workers, WebAssembly, and local hardware, this <strong>privacy-first converter</strong> ensures that your private files are processed 100% locally. No server uploads, no data storage, and zero data leakage.
+				</p>
+				<p>
+					Whether you need a <strong>free image converter</strong> to optimize website assets, a <strong>free pdf converter</strong> to organize receipts, an advanced <strong>video converter</strong> for web media, a real-time <strong>money converter</strong> for exchange calculations, or a high-fidelity <strong>mp3 converter</strong>, Smart Converter delivers instant results with zero remote latency.
+				</p>
+
+				<!-- Grid layout for the specific modules -->
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-lg pt-md">
+					<!-- Col 1: Images -->
+					<div class="border border-hairline bg-canvas-soft/30 hover:bg-canvas-soft/60 rounded-md p-md transition-colors space-y-sm">
+						<h4 class="text-xs font-mono font-semibold text-ink uppercase tracking-wider flex items-center gap-xs">
+							<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Image Conversion Module
+						</h4>
+						<p class="text-xs text-body leading-relaxed">
+							Our advanced <strong>batch image converter</strong> and <strong>free image converter</strong> process multiple images simultaneously. Easily handle modern web formatting:
+						</p>
+						<div class="flex flex-wrap gap-xs pt-xxs">
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">png to webp</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">webp to png</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">jpg to webp</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">webp to jpg</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">png to jpg</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">jpg to png</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">gif to webp</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">webp to gif</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">bmp to png</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">tiff to jpg</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">svg to png</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">png to ico</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">heic to jpg</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">heic to png</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">avif to png</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">png to avif</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">jpg to avif</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">image to webp</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">image to png</span>
+						</div>
+					</div>
+
+					<!-- Col 2: Audio & Video -->
+					<div class="border border-hairline bg-canvas-soft/30 hover:bg-canvas-soft/60 rounded-md p-md transition-colors space-y-sm">
+						<h4 class="text-xs font-mono font-semibold text-ink uppercase tracking-wider flex items-center gap-xs">
+							<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Audio & Video Modules
+						</h4>
+						<p class="text-xs text-body leading-relaxed">
+							High-fidelity <strong>mp3 converter</strong>, <strong>audio to mp3</strong> encoder, <strong>video audio extracter</strong>, and <strong>video converter</strong> transcode engines:
+						</p>
+						<div class="flex flex-wrap gap-xs pt-xxs">
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">mp3 to wav</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">wav to mp3</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">mp3 to ogg</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">ogg to mp3</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">mp3 to flac</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">flac to mp3</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">m4a to mp3</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">wma to mp3</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">aac to mp3</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">video to mp3</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">video to gif</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">mp4 to gif</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">gif to mp4</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">mov to mp4</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">avi to mp4</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">mkv to mp4</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">webm to mp4</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">mp4 to webm</span>
+						</div>
+					</div>
+
+					<!-- Col 3: PDF Suite -->
+					<div class="border border-hairline bg-canvas-soft/30 hover:bg-canvas-soft/60 rounded-md p-md transition-colors space-y-sm">
+						<h4 class="text-xs font-mono font-semibold text-ink uppercase tracking-wider flex items-center gap-xs">
+							<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Document & PDF Suite
+						</h4>
+						<p class="text-xs text-body leading-relaxed">
+							Our local <strong>pdf converter</strong> and <strong>free pdf converter</strong> manage document compilation and page extraction locally:
+						</p>
+						<div class="flex flex-wrap gap-xs pt-xxs">
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">word to pdf</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">photo to pdf</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">images to pdf</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">jpg to pdf</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">png to pdf</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">pdf to jpg</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">pdf to png</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">pdf to images</span>
+						</div>
+					</div>
+
+					<!-- Col 4: Currency -->
+					<div class="border border-hairline bg-canvas-soft/30 hover:bg-canvas-soft/60 rounded-md p-md transition-colors space-y-sm">
+						<h4 class="text-xs font-mono font-semibold text-ink uppercase tracking-wider flex items-center gap-xs">
+							<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Currency & Money Exchange
+						</h4>
+						<p class="text-xs text-body leading-relaxed">
+							Calculate calculations with the <strong>currency converter</strong> and <strong>money converter</strong> dashboard utilizing live rate trends:
+						</p>
+						<div class="flex flex-wrap gap-xs pt-xxs">
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">usd to eur</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">usd to gbp</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">eur to usd</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">gbp to usd</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">usd to inr</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">usd to jpy</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">usd to cad</span>
+							<span class="px-xs py-[2px] bg-canvas border border-hairline rounded-sm font-mono text-[10px] text-mute hover:text-ink transition-colors cursor-default">usd to aud</span>
+						</div>
+					</div>
+				</div>
+
+				<!-- Privacy & Security Detail -->
+				<div class="border-l border-hairline-strong pl-md py-xxs my-lg">
+					<p class="text-xs text-mute italic">
+						Note: Unlike typical online file converters, all operations run on your machine (client-side). Your files are never sent to a remote server, making this the most secure way to convert files. Once loaded, the application operates completely offline since the processing libraries run directly in your browser.
+					</p>
+				</div>
+
+				<!-- FAQ Accordion section -->
+				<div class="space-y-xl pt-xl border-t border-dash border-hairline">
+					<div class="text-center md:text-left">
+						<h4 class="text-lg font-semibold text-ink mb-xxs">Frequently Asked Questions</h4>
+						<p class="text-xs text-mute mb-lg">Clear answers to common questions about file processing and system limits.</p>
+					</div>
+
+					<div class="grid grid-cols-1 md:grid-cols-2 gap-x-xl gap-y-md items-start">
+						<!-- Left Column -->
+						<div class="space-y-md">
+							<!-- Group 1: General & Privacy -->
+							<div class="space-y-xxs">
+								<h5 class="text-xs font-mono font-semibold text-ink uppercase tracking-wider mb-xs flex items-center gap-xs">
+									<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> General & Privacy
+								</h5>
+								
+								<details class="group border-b border-hairline py-sm cursor-pointer">
+									<summary class="flex justify-between items-center text-xs font-semibold text-ink select-none list-none [&::-webkit-details-marker]:hidden">
+										<span>Are my files stored or cached after conversion?</span>
+										<svg class="h-3.5 w-3.5 text-mute group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+											<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+										</svg>
+									</summary>
+									<p class="pt-xs text-[11px] text-mute leading-relaxed">
+										No. Since all conversions take place locally inside your browser, your files are never uploaded to any remote server and are never stored or cached anywhere outside your machine.
+									</p>
+								</details>
+
+								<details class="group border-b border-hairline py-sm cursor-pointer">
+									<summary class="flex justify-between items-center text-xs font-semibold text-ink select-none list-none [&::-webkit-details-marker]:hidden">
+										<span>How is this a privacy-first converter?</span>
+										<svg class="h-3.5 w-3.5 text-mute group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+											<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+										</svg>
+									</summary>
+									<p class="pt-xs text-[11px] text-mute leading-relaxed">
+										Traditional converters upload your files to remote servers for processing. This tool runs 100% locally in your browser using modern web technologies like Web Workers and WebAssembly. Your files never leave your device.
+									</p>
+								</details>
+
+								<details class="group border-b border-hairline py-sm cursor-pointer">
+									<summary class="flex justify-between items-center text-xs font-semibold text-ink select-none list-none [&::-webkit-details-marker]:hidden">
+										<span>Which browsers are supported?</span>
+										<svg class="h-3.5 w-3.5 text-mute group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+											<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+										</svg>
+									</summary>
+									<p class="pt-xs text-[11px] text-mute leading-relaxed">
+										Any modern desktop or mobile browser that supports WebAssembly and Web Workers is fully supported, including Google Chrome, Apple Safari, Mozilla Firefox, and Microsoft Edge.
+									</p>
+								</details>
+
+								<details class="group border-b border-hairline py-sm cursor-pointer">
+									<summary class="flex justify-between items-center text-xs font-semibold text-ink select-none list-none [&::-webkit-details-marker]:hidden">
+										<span>Can I convert files on mobile?</span>
+										<svg class="h-3.5 w-3.5 text-mute group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+											<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+										</svg>
+									</summary>
+									<p class="pt-xs text-[11px] text-mute leading-relaxed">
+										Yes! The application is fully responsive and optimized for mobile browsers, allowing you to convert images, audio, and documents on the go.
+									</p>
+								</details>
+
+								<details class="group border-b border-hairline py-sm cursor-pointer">
+									<summary class="flex justify-between items-center text-xs font-semibold text-ink select-none list-none [&::-webkit-details-marker]:hidden">
+										<span>Can I convert files without an internet connection?</span>
+										<svg class="h-3.5 w-3.5 text-mute group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+											<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+										</svg>
+									</summary>
+									<p class="pt-xs text-[11px] text-mute leading-relaxed">
+										Yes! Once the website is fully loaded, all conversion tools work completely offline since all libraries run directly in your browser.
+									</p>
+								</details>
+
+								<details class="group border-b border-hairline py-sm cursor-pointer">
+									<summary class="flex justify-between items-center text-xs font-semibold text-ink select-none list-none [&::-webkit-details-marker]:hidden">
+										<span>What happens to my files when I close the tab?</span>
+										<svg class="h-3.5 w-3.5 text-mute group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+											<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+										</svg>
+									</summary>
+									<p class="pt-xs text-[11px] text-mute leading-relaxed">
+										Your files are held only in temporary browser memory. When you close the tab, the memory is cleared instantly and no trace of your files remains.
+									</p>
+								</details>
+
+								<details class="group border-b border-hairline py-sm cursor-pointer">
+									<summary class="flex justify-between items-center text-xs font-semibold text-ink select-none list-none [&::-webkit-details-marker]:hidden">
+										<span>Is there a file size limit?</span>
+										<svg class="h-3.5 w-3.5 text-mute group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+											<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+										</svg>
+									</summary>
+									<p class="pt-xs text-[11px] text-mute leading-relaxed">
+										Because processing is browser-based, the maximum file size is limited by your computer's RAM, rather than remote server caps. Generally, image, audio, and PDF files of any standard size convert instantly.
+									</p>
+								</details>
+							</div>
+
+							<!-- Group 2: Currency Exchange -->
+							<div class="space-y-xxs pt-md">
+								<h5 class="text-xs font-mono font-semibold text-ink uppercase tracking-wider mb-xs flex items-center gap-xs">
+									<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Currency & Exchange
+								</h5>
+
+								<details class="group border-b border-hairline py-sm cursor-pointer">
+									<summary class="flex justify-between items-center text-xs font-semibold text-ink select-none list-none [&::-webkit-details-marker]:hidden">
+										<span>How fresh are the exchange rates?</span>
+										<svg class="h-3.5 w-3.5 text-mute group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+											<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+										</svg>
+									</summary>
+									<p class="pt-xs text-[11px] text-mute leading-relaxed">
+										Live exchange rates for the currency converter are fetched and updated hourly.
+									</p>
+								</details>
+
+								<details class="group border-b border-hairline py-sm cursor-pointer">
+									<summary class="flex justify-between items-center text-xs font-semibold text-ink select-none list-none [&::-webkit-details-marker]:hidden">
+										<span>How many currencies are supported?</span>
+										<svg class="h-3.5 w-3.5 text-mute group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+											<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+										</svg>
+									</summary>
+									<p class="pt-xs text-[11px] text-mute leading-relaxed">
+										We support all major global currencies, including USD, EUR, GBP, INR, JPY, CAD, AUD, and many more, with live trend sparklines.
+									</p>
+								</details>
+							</div>
+						</div>
+
+						<!-- Right Column -->
+						<div class="space-y-md">
+							<!-- Group 3: Formats & Quality -->
+							<div class="space-y-xxs">
+								<h5 class="text-xs font-mono font-semibold text-ink uppercase tracking-wider mb-xs flex items-center gap-xs">
+									<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Formats & Quality
+								</h5>
+
+								<details class="group border-b border-hairline py-sm cursor-pointer">
+									<summary class="flex justify-between items-center text-xs font-semibold text-ink select-none list-none [&::-webkit-details-marker]:hidden">
+										<span>What file formats are supported for conversion?</span>
+										<svg class="h-3.5 w-3.5 text-mute group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+											<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+										</svg>
+									</summary>
+									<p class="pt-xs text-[11px] text-mute leading-relaxed">
+										We support JPEG, PNG, WebP, AVIF, GIF, BMP, TIFF, SVG, and HEIC for images; WAV, M4A, OGG, AAC, MP3, FLAC for audio; MP4, WebM, OGG, MOV, AVI, MKV for video; PDF for documents; and major international currencies for exchanges.
+									</p>
+								</details>
+
+								<details class="group border-b border-hairline py-sm cursor-pointer">
+									<summary class="flex justify-between items-center text-xs font-semibold text-ink select-none list-none [&::-webkit-details-marker]:hidden">
+										<span>Can I convert HEIC/AVIF images?</span>
+										<svg class="h-3.5 w-3.5 text-mute group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+											<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+										</svg>
+									</summary>
+									<p class="pt-xs text-[11px] text-mute leading-relaxed">
+										Yes! You can convert HEIC and AVIF images locally to standard formats like JPEG, PNG, or WebP right in your browser.
+									</p>
+								</details>
+
+								<details class="group border-b border-hairline py-sm cursor-pointer">
+									<summary class="flex justify-between items-center text-xs font-semibold text-ink select-none list-none [&::-webkit-details-marker]:hidden">
+										<span>Will I lose quality when converting?</span>
+										<svg class="h-3.5 w-3.5 text-mute group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+											<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+										</svg>
+									</summary>
+									<p class="pt-xs text-[11px] text-mute leading-relaxed">
+										Quality loss depends on your options. For lossy formats like WebP or JPEG, you can adjust the quality slider. For lossless outputs (like PNG, WAV, FLAC), the conversion maintains 100% original quality.
+									</p>
+								</details>
+
+								<details class="group border-b border-hairline py-sm cursor-pointer">
+									<summary class="flex justify-between items-center text-xs font-semibold text-ink select-none list-none [&::-webkit-details-marker]:hidden">
+										<span>Does it work with drag-and-drop and paste?</span>
+										<svg class="h-3.5 w-3.5 text-mute group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+											<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+										</svg>
+									</summary>
+									<p class="pt-xs text-[11px] text-mute leading-relaxed">
+										Yes! You can drag-and-drop files directly into the conversion workspace dropzones, or browse your local system.
+									</p>
+								</details>
+							</div>
+
+							<!-- Group 4: Image & PDF Conversion -->
+							<div class="space-y-xxs pt-md">
+								<h5 class="text-xs font-mono font-semibold text-ink uppercase tracking-wider mb-xs flex items-center gap-xs">
+									<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Image & PDF Conversion
+								</h5>
+
+								<details class="group border-b border-hairline py-sm cursor-pointer">
+									<summary class="flex justify-between items-center text-xs font-semibold text-ink select-none list-none [&::-webkit-details-marker]:hidden">
+										<span>What is the batch limit for image converter?</span>
+										<svg class="h-3.5 w-3.5 text-mute group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+											<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+										</svg>
+									</summary>
+									<p class="pt-xs text-[11px] text-mute leading-relaxed">
+										There is no hard limit on the number of images. The batch image converter processes files in parallel, bounded only by your system's available memory.
+									</p>
+								</details>
+
+								<details class="group border-b border-hairline py-sm cursor-pointer">
+									<summary class="flex justify-between items-center text-xs font-semibold text-ink select-none list-none [&::-webkit-details-marker]:hidden">
+										<span>How does the batch processor handle large directories?</span>
+										<svg class="h-3.5 w-3.5 text-mute group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+											<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+										</svg>
+									</summary>
+									<p class="pt-xs text-[11px] text-mute leading-relaxed">
+										It utilizes Web Workers to process files in separate logical threads. This keeps the main browser UI responsive throughout the batch session.
+									</p>
+								</details>
+
+								<details class="group border-b border-hairline py-sm cursor-pointer">
+									<summary class="flex justify-between items-center text-xs font-semibold text-ink select-none list-none [&::-webkit-details-marker]:hidden">
+										<span>Can I extract specific pages from a PDF?</span>
+										<svg class="h-3.5 w-3.5 text-mute group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+											<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+										</svg>
+									</summary>
+									<p class="pt-xs text-[11px] text-mute leading-relaxed">
+										Yes! Our PDF suite allows you to split a PDF document and extract all pages as independent images (JPEG/PNG) locally.
+									</p>
+								</details>
+
+								<details class="group border-b border-hairline py-sm cursor-pointer">
+									<summary class="flex justify-between items-center text-xs font-semibold text-ink select-none list-none [&::-webkit-details-marker]:hidden">
+										<span>What image formats are supported for PDF creation?</span>
+										<svg class="h-3.5 w-3.5 text-mute group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+											<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+										</svg>
+									</summary>
+									<p class="pt-xs text-[11px] text-mute leading-relaxed">
+										You can merge JPEG, PNG, WebP, AVIF, BMP, GIF, and TIFF images into a single or multi-page PDF document.
+									</p>
+								</details>
+							</div>
+
+							<!-- Group 5: Audio & Video -->
+							<div class="space-y-xxs pt-md">
+								<h5 class="text-xs font-mono font-semibold text-ink uppercase tracking-wider mb-xs flex items-center gap-xs">
+									<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Audio & Video
+								</h5>
+
+								<details class="group border-b border-hairline py-sm cursor-pointer">
+									<summary class="flex justify-between items-center text-xs font-semibold text-ink select-none list-none [&::-webkit-details-marker]:hidden">
+										<span>Why does video conversion take longer?</span>
+										<svg class="h-3.5 w-3.5 text-mute group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+											<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+										</svg>
+									</summary>
+									<p class="pt-xs text-[11px] text-mute leading-relaxed">
+										Video transcoding is a CPU-intensive operation. Because the processing runs locally inside your browser's WebAssembly sandbox rather than on high-performance backend servers, the speed depends on your device's processor.
+									</p>
+								</details>
+
+								<details class="group border-b border-hairline py-sm cursor-pointer">
+									<summary class="flex justify-between items-center text-xs font-semibold text-ink select-none list-none [&::-webkit-details-marker]:hidden">
+										<span>What is the recommended maximum file size for video?</span>
+										<svg class="h-3.5 w-3.5 text-mute group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+											<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+										</svg>
+									</summary>
+									<p class="pt-xs text-[11px] text-mute leading-relaxed">
+										We recommend keeping video files under 50MB for the best experience. Larger videos can take a long time to transcode or may run out of memory inside the browser sandbox.
+									</p>
+								</details>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Structured Data (JSON-LD) for FAQs -->
+				<script type="application/ld+json" is:inline set:html={JSON.stringify({
+					"@context": "https://schema.org",
+					"@type": "FAQPage",
+					"mainEntity": [
+						{
+							"@type": "Question",
+							"name": "Are my files stored or cached after conversion?",
+							"acceptedAnswer": {
+								"@type": "Answer",
+								"text": "No. Since all conversions take place locally inside your browser, your files are never uploaded to any remote server and are never stored or cached anywhere outside your machine."
+							}
+						},
+						{
+							"@type": "Question",
+							"name": "How is this a privacy-first converter?",
+							"acceptedAnswer": {
+								"@type": "Answer",
+								"text": "Traditional converters upload your files to remote servers for processing. This tool runs 100% locally in your browser using modern web technologies like Web Workers and WebAssembly. Your files never leave your device."
+							}
+						},
+						{
+							"@type": "Question",
+							"name": "What file formats are supported for conversion?",
+							"acceptedAnswer": {
+								"@type": "Answer",
+								"text": "We support JPEG, PNG, WebP, AVIF, GIF, BMP, TIFF, SVG, and HEIC for images; WAV, M4A, OGG, AAC, MP3, FLAC for audio; MP4, WebM, OGG, MOV, AVI, MKV for video; PDF for documents; and major international currencies for exchanges."
+							}
+						},
+						{
+							"@type": "Question",
+							"name": "Can I convert HEIC/AVIF images?",
+							"acceptedAnswer": {
+								"@type": "Answer",
+								"text": "Yes! You can convert HEIC and AVIF images locally to standard formats like JPEG, PNG, or WebP right in your browser."
+							}
+						},
+						{
+							"@type": "Question",
+							"name": "Will I lose quality when converting?",
+							"acceptedAnswer": {
+								"@type": "Answer",
+								"text": "Quality loss depends on your options. For lossy formats like WebP or JPEG, you can adjust the quality slider. For lossless outputs (like PNG, WAV, FLAC), the conversion maintains 100% original quality."
+							}
+						},
+						{
+							"@type": "Question",
+							"name": "What is the batch limit for image converter?",
+							"acceptedAnswer": {
+								"@type": "Answer",
+								"text": "There is no hard limit on the number of images. The batch image converter processes files in parallel, bounded only by your system's available memory."
+							}
+						},
+						{
+							"@type": "Question",
+							"name": "Why does video conversion take longer?",
+							"acceptedAnswer": {
+								"@type": "Answer",
+								"text": "Video transcoding is a CPU-intensive operation. Because the processing runs locally inside your browser's WebAssembly sandbox rather than on high-performance backend servers, the speed depends on your device's processor."
+							}
+						},
+						{
+							"@type": "Question",
+							"name": "What is the recommended maximum file size for video?",
+							"acceptedAnswer": {
+								"@type": "Answer",
+								"text": "We recommend keeping video files under 50MB for the best experience. Larger videos can take a long time to transcode or may run out of memory inside the browser sandbox."
+							}
+						},
+						{
+							"@type": "Question",
+							"name": "How fresh are the exchange rates?",
+							"acceptedAnswer": {
+								"@type": "Answer",
+								"text": "Live exchange rates for the currency converter are fetched and updated hourly."
+							}
+						},
+						{
+							"@type": "Question",
+							"name": "How many currencies are supported?",
+							"acceptedAnswer": {
+								"@type": "Answer",
+								"text": "We support all major global currencies, including USD, EUR, GBP, INR, JPY, CAD, AUD, and many more, with live trend sparklines."
+							}
+						},
+						{
+							"@type": "Question",
+							"name": "Which browsers are supported?",
+							"acceptedAnswer": {
+								"@type": "Answer",
+								"text": "Any modern desktop or mobile browser that supports WebAssembly and Web Workers is fully supported, including Google Chrome, Apple Safari, Mozilla Firefox, and Microsoft Edge."
+							}
+						},
+						{
+							"@type": "Question",
+							"name": "Can I convert files on mobile?",
+							"acceptedAnswer": {
+								"@type": "Answer",
+								"text": "Yes! The application is fully responsive and optimized for mobile browsers, allowing you to convert images, audio, and documents on the go."
+							}
+						},
+						{
+							"@type": "Question",
+							"name": "Can I convert files without an internet connection?",
+							"acceptedAnswer": {
+								"@type": "Answer",
+								"text": "Yes! Once the website is fully loaded, all conversion tools work completely offline since all libraries run directly in your browser."
+							}
+						},
+						{
+							"@type": "Question",
+							"name": "What happens to my files when I close the tab?",
+							"acceptedAnswer": {
+								"@type": "Answer",
+								"text": "Your files are held only in temporary browser memory. When you close the tab, the memory is cleared instantly and no trace of your files remains."
+							}
+						},
+						{
+							"@type": "Question",
+							"name": "Can I extract specific pages from a PDF?",
+							"acceptedAnswer": {
+								"@type": "Answer",
+								"text": "Yes! Our PDF suite allows you to split a PDF document and extract all pages as independent images (JPEG/PNG) locally."
+							}
+						},
+						{
+							"@type": "Question",
+							"name": "What image formats are supported for PDF creation?",
+							"acceptedAnswer": {
+								"@type": "Answer",
+								"text": "You can merge JPEG, PNG, WebP, AVIF, BMP, GIF, and TIFF images into a single or multi-page PDF document."
+							}
+						},
+						{
+							"@type": "Question",
+							"name": "Is there a file size limit?",
+							"acceptedAnswer": {
+								"@type": "Answer",
+								"text": "Because processing is browser-based, the maximum file size is limited by your computer's RAM, rather than remote server caps. Generally, image, audio, and PDF files of any standard size convert instantly."
+							}
+						},
+						{
+							"@type": "Question",
+							"name": "How does the batch processor handle large directories?",
+							"acceptedAnswer": {
+								"@type": "Answer",
+								"text": "It utilizes Web Workers to process files in separate logical threads. This keeps the main browser UI responsive throughout the batch session."
+							}
+						},
+						{
+							"@type": "Question",
+							"name": "Does it work with drag-and-drop and paste?",
+							"acceptedAnswer": {
+								"@type": "Answer",
+								"text": "Yes! You can drag-and-drop files directly into the conversion workspace dropzones, or browse your local system."
+							}
+						}
+					]
+				})} />
+			</div>
+		</div>
+	</section>
+
+	<style>
+		summary::-webkit-details-marker {
+			display: none;
+		}
+	</style>
+
+	<Footer />
 </Layout>
+
+<script>
+	// Shared function to switch tabs and scroll to workspace
+	function selectTab(tabName: string) {
+		const tabBtn = document.querySelector(`.tab-btn[data-tab="${tabName}"]`) as HTMLButtonElement;
+		if (tabBtn) {
+			tabBtn.click();
+			
+			// Smooth scroll to workspace
+			const workspaceEl = document.getElementById('workspace');
+			if (workspaceEl) {
+				workspaceEl.scrollIntoView({ behavior: 'smooth' });
+			}
+			
+			// Update the address bar hash quietly
+			history.pushState(null, '', `#${tabName}`);
+		}
+	}
+
+	// Quick Navigation Card bindings
+	const cards = document.querySelectorAll('.tool-card');
+	cards.forEach(card => {
+		card.addEventListener('click', () => {
+			const targetTab = card.getAttribute('data-goto-tab');
+			if (targetTab) selectTab(targetTab);
+		});
+	});
+
+	// Header Navigation Link bindings
+	const navLinks = document.querySelectorAll('header .nav-link');
+	navLinks.forEach(link => {
+		link.addEventListener('click', (e) => {
+			e.preventDefault();
+			const href = link.getAttribute('href');
+			if (href && href.startsWith('#')) {
+				selectTab(href.substring(1));
+			}
+		});
+	});
+
+	// Handle initial loads and history changes with URL hashes
+	function handleUrlHash() {
+		const hash = window.location.hash;
+		if (hash && hash.startsWith('#')) {
+			const tabName = hash.substring(1);
+			const tabBtn = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
+			if (tabBtn) {
+				selectTab(tabName);
+			}
+		}
+	}
+
+	window.addEventListener('load', handleUrlHash);
+	window.addEventListener('hashchange', handleUrlHash);
+</script>

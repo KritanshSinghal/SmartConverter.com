@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+	title="About Us — Smart Converter" 
+	description="Learn about Smart Converter, a modern developer-focused browser-based online file conversion suite designed for fast, local processing."
+	canonicalUrl="https://smartconvetr.com/about"
+>
+	<Header />
+
+	<main class="flex-grow w-full max-w-[800px] mx-auto px-lg py-3xl flex flex-col justify-center">
+		<!-- Page Header -->
+		<div class="mb-2xl text-center md:text-left">
+			<h1 class="text-xs font-mono font-medium text-mute uppercase tracking-widest mb-xxs">Company Mission</h1>
+			<h2 class="text-3xl sm:text-4xl font-sans font-semibold text-ink tracking-tight">About Smart Converter</h2>
+			<p class="mt-sm text-sm text-body max-w-[600px]">
+				We build high-performance web utilities that run entirely inside your browser tab, ensuring privacy, zero remote server latency, and simple workflows.
+			</p>
+		</div>
+
+		<!-- Content grid -->
+		<div class="space-y-xl text-sm text-body leading-relaxed">
+			<section class="space-y-sm">
+				<h3 class="text-base font-semibold text-ink">Modern Browser-Based Transcoding</h3>
+				<p>
+					Traditional conversion systems rely on central backend servers. Users upload gigabytes of sensitive pictures, documents, and videos to remote storage nodes, waiting in queues for tasks to finish.
+				</p>
+				<p>
+					<strong>Smart Converter</strong> re-engineers this workflow by performing every conversion <strong>locally inside the browser</strong>. Using modern web components such as <strong>WebWorkers</strong> and <strong>WebAssembly (Wasm)</strong>, your processor does the heavy lifting, keeping files secure on your device.
+				</p>
+			</section>
+
+			<section class="grid grid-cols-1 sm:grid-cols-3 gap-md pt-lg border-t border-hairline">
+				<div class="space-y-xxs">
+					<h4 class="text-xs font-semibold text-ink">Zero Server Uploads</h4>
+					<p class="text-xs text-mute">We never touch your data. Your files are processed entirely in browser memory and are deleted instantly when you close the tab.</p>
+				</div>
+				<div class="space-y-xxs">
+					<h4 class="text-xs font-semibold text-ink">Offline Capable</h4>
+					<p class="text-xs text-mute">Once loaded, the core transcoder modules operate without an active internet connection. Perfect for on-the-go workflow sessions.</p>
+				</div>
+				<div class="space-y-xxs">
+					<h4 class="text-xs font-semibold text-ink">Blazing Fast</h4>
+					<p class="text-xs text-mute">Bypass slow network uploads. Processing local memory is bound only by your device hardware, yielding instantaneous results.</p>
+				</div>
+			</section>
+
+			<section class="space-y-sm pt-lg border-t border-hairline">
+				<h3 class="text-base font-semibold text-ink">Supported Core Technologies</h3>
+				<p>
+					Smart Converter integrates open-source client-side engines:
+				</p>
+				<ul class="list-disc pl-md space-y-xxs text-xs text-mute">
+					<li><strong>lamejs</strong> for high-fidelity audio mapping and WAV to MP3 translation.</li>
+					<li><strong>FFmpeg.wasm</strong> for client-side video transcode and GIF encoding.</li>
+					<li><strong>pdf-lib</strong> for local PDF creation, page joining, and page splits.</li>
+					<li><strong>HTML5 Canvas APIs</strong> for parallel batch image conversions.</li>
+				</ul>
+			</section>
+		</div>
+	</main>
+
+	<Footer />
+</Layout>

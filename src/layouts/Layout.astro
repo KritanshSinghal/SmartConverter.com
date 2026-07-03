@@ -1,23 +1,117 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+	keywords?: string;
+	canonicalUrl?: string;
+}
+
+const { 
+	title = "Smart Converter — Online File Converter.", 
+	description = "Convert images, audio, video, PDFs, and currency instantly in your browser. Client-side conversions. No files uploaded to servers.",
+	keywords = "converter, currency converter, mp3 converter, pdf converter, video converter, video audio extracter, money converter, png to webp, webp to png, jpg to webp, webp to jpg, png to jpg, jpg to png, gif to webp, webp to gif, bmp to png, tiff to jpg, svg to png, png to ico, heic to jpg, heic to png, avif to png, png to avif, jpg to avif, image to webp, image to png, mp3 to wav, wav to mp3, mp3 to ogg, ogg to mp3, mp3 to flac, flac to mp3, m4a to mp3, wma to mp3, aac to mp3, audio to mp3, mp4 to gif, gif to mp4, mov to mp4, avi to mp4, mkv to mp4, webm to mp4, mp4 to webm, video to gif, video to mp3, images to pdf, jpg to pdf, png to pdf, pdf to jpg, pdf to png, pdf to images, photo to pdf, word to pdf, usd to eur, usd to gbp, eur to usd, gbp to usd, usd to inr, usd to jpy, usd to cad, usd to aud, free image converter, online file converter, client-side converter, privacy-first converter, batch image converter, free pdf converter",
+	canonicalUrl = "https://smartconvetr.com/"
+} = Astro.props;
+
+const formattedCanonicalUrl = canonicalUrl.endsWith('/') ? canonicalUrl : `${canonicalUrl}/`;
+const ogImageUrl = `${formattedCanonicalUrl}og-image.png`;
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		
+		<!-- Primary SEO Meta Tags -->
+		<title>{title}</title>
+		<meta name="title" content={title} />
+		<meta name="description" content={description} />
+		<meta name="keywords" content={keywords} />
+		<meta name="robots" content="index, follow" />
+		<link rel="canonical" href={canonicalUrl} />
+		
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:alt" content="Smart Converter Logo and Feature Overview" />
+		<meta property="og:site_name" content="Smart Converter" />
+		<meta property="og:locale" content="en_US" />
+		
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={canonicalUrl} />
+		<meta property="twitter:title" content={title} />
+		<meta property="twitter:description" content={description} />
+		<meta property="twitter:image" content={ogImageUrl} />
+		<meta property="twitter:image:alt" content="Smart Converter Logo and Feature Overview" />
+
+		<!-- Structured Data (JSON-LD) -->
+		<script type="application/ld+json" is:inline set:html={JSON.stringify({
+			"@context": "https://schema.org",
+			"@graph": [
+				{
+					"@type": "WebSite",
+					"@id": `${formattedCanonicalUrl}#website`,
+					"url": formattedCanonicalUrl,
+					"name": "Smart Converter",
+					"description": "Lightning-fast browser-based file conversions.",
+					"publisher": {
+						"@type": "Organization",
+						"name": "Smart Converter",
+						"logo": {
+							"@type": "ImageObject",
+							"url": `${formattedCanonicalUrl}favicon.svg`
+						}
+					}
+				},
+				{
+					"@type": "WebApplication",
+					"@id": `${formattedCanonicalUrl}#webapp`,
+					"url": formattedCanonicalUrl,
+					"name": "Smart Converter",
+					"applicationCategory": "UtilityApplication",
+					"operatingSystem": "All",
+					"browserRequirements": "Requires HTML5, Web Workers, WebAssembly",
+					"offers": {
+						"@type": "Offer",
+						"price": "0.00",
+						"priceCurrency": "USD"
+					},
+					"description": description
+				}
+			]
+		})} />
+
+		<!-- Google Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+
+		<!-- Inline script to detect dark mode preference before rendering -->
+		<script is:inline>
+			(function () {
+				const storedTheme = localStorage.getItem('theme');
+				if (storedTheme === 'dark' || (!storedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+					document.documentElement.classList.add('dark');
+				} else {
+					document.documentElement.classList.remove('dark');
+				}
+			})();
+		</script>
 	</head>
-	<body>
+	<body class="bg-canvas-soft text-body flex flex-col min-h-screen">
 		<slot />
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>

@@ -1,0 +1,75 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+	title="Terms & Conditions — Smart Converter" 
+	description="Read the Terms and Conditions of using Smart Converter for file conversions and currency calculations."
+	canonicalUrl="https://smartconvetr.com/terms"
+>
+	<Header />
+
+	<main class="flex-grow w-full max-w-[800px] mx-auto px-lg py-3xl flex flex-col justify-center">
+		<!-- Page Header -->
+		<div class="mb-2xl text-center md:text-left">
+			<h1 class="text-xs font-mono font-medium text-mute uppercase tracking-widest mb-xxs">Terms of Service</h1>
+			<h2 class="text-3xl sm:text-4xl font-sans font-semibold text-ink tracking-tight">Terms & Conditions</h2>
+			<p class="mt-sm text-sm text-body max-w-[600px]">
+				By accessing and using Smart Converter, you agree to comply with the terms and operating conditions outlined below.
+			</p>
+		</div>
+
+		<!-- Terms Content -->
+		<div class="space-y-xl text-sm text-body leading-relaxed">
+			<section class="space-y-sm">
+				<h3 class="text-base font-semibold text-ink">1. Acceptance of Terms</h3>
+				<p>
+					Smart Converter provides a web-based, client-side utility interface for file format conversion and currency calculations. By using our website, you agree to be bound by these Terms & Conditions, all applicable laws and regulations, and agree that you are responsible for compliance with any local guidelines.
+				</p>
+			</section>
+
+			<section class="space-y-sm pt-lg border-t border-hairline">
+				<h3 class="text-base font-semibold text-ink">2. License & Permitted Use</h3>
+				<p>
+					We grant you a free, unlimited license to use the application interface for personal and commercial file conversions. Because all files are compiled locally inside your browser sandbox:
+				</p>
+				<ul class="list-disc pl-md space-y-xxs text-xs text-mute">
+					<li>There are no subscription fees or monthly limitations.</li>
+					<li>There are no upload quotas or conversion caps.</li>
+					<li>You retain 100% intellectual property ownership of all output files.</li>
+				</ul>
+				<p>
+					You may not attempt to reverse engineer the compiled WebAssembly binaries, host copies of this interface to run malicious scripts, or disrupt the network CDN distribution nodes.
+				</p>
+			</section>
+
+			<section class="space-y-sm pt-lg border-t border-hairline">
+				<h3 class="text-base font-semibold text-ink">3. System Requirements & Hardware Disclaimer</h3>
+				<p>
+					Unlike server-side platforms, Smart Converter processes files on your local device. Performance (including conversion speed and batch parallel processing efficiency) depends entirely on your hardware configuration (CPU threads, WebAssembly acceleration support, and available browser RAM).
+				</p>
+				<p>
+					We are not responsible for browser crashes, system lag, or temporary memory block issues resulting from processing exceptionally large video, audio, or document assets beyond your device's capacity.
+				</p>
+			</section>
+
+			<section class="space-y-sm pt-lg border-t border-hairline">
+				<h3 class="text-base font-semibold text-ink">4. Exchange Rate Data Disclaimer</h3>
+				<p>
+					Currency rates fetched inside the converter module are provided for informational and calculation purposes only. While rates are updated hourly, we do not warrant the absolute accuracy, completeness, or timeliness of exchange information for trading or financial decisions.
+				</p>
+			</section>
+
+			<section class="space-y-sm pt-lg border-t border-hairline">
+				<h3 class="text-base font-semibold text-ink">5. Disclaimer of Warranties & Liability</h3>
+				<p>
+					The site and all local modules are provided "as is" without warranty of any kind. In no event shall Smart Converter or its developers be held liable for any data loss, corrupt outputs, or operational interruptions arising out of the use or inability to use the converter tools.
+				</p>
+			</section>
+		</div>
+	</main>
+
+	<Footer />
+</Layout>

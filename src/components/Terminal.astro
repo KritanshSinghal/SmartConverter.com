@@ -1,0 +1,141 @@
+---
+// Terminal.astro
+---
+
+<div 
+  id="terminal-container" 
+  class="fixed bottom-0 left-0 right-0 z-30 w-full border-t border-hairline bg-[#0c0c0d] text-slate-300 font-mono text-[12px] h-[220px] transition-all duration-300 transform translate-y-full flex flex-col shadow-level5"
+>
+  <!-- Terminal Header -->
+  <div class="h-8 border-b border-zinc-800 bg-[#161618] px-sm flex items-center justify-between select-none">
+    <div class="flex items-center gap-xs">
+      <span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+      <span class="font-mono text-zinc-400 text-xs">smart-converter-terminal</span>
+    </div>
+    
+    <div class="flex items-center gap-sm">
+      <button id="terminal-clear" class="text-zinc-500 hover:text-zinc-300 text-xs cursor-pointer" title="Clear console">
+        Clear
+      </button>
+      <button id="terminal-minimize" class="text-zinc-500 hover:text-zinc-300 cursor-pointer" aria-label="Minimize terminal">
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Terminal Content -->
+  <div id="terminal-body" class="flex-1 overflow-y-auto p-md leading-relaxed select-text bg-[#0c0c0d]">
+    <div class="text-zinc-500 mb-xs">// Smart Converter Dev Console v1.0.0 //</div>
+    <div class="text-zinc-500 mb-sm">// Client-side processing initialized on CPU/GPU. Zero remote server logging active. //</div>
+    <div id="terminal-lines" class="space-y-xxs">
+      <div class="text-zinc-400">$ smart-converter --help</div>
+      <div class="text-zinc-500">Available commands: image-convert, audio-encode, video-gif, pdf-merge, currency-convert</div>
+      <div class="text-zinc-400">$ ready_</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const container = document.getElementById('terminal-container');
+  const linesContainer = document.getElementById('terminal-lines');
+  const body = document.getElementById('terminal-body');
+  const clearBtn = document.getElementById('terminal-clear');
+  const minimizeBtn = document.getElementById('terminal-minimize');
+
+  let isVisible = false;
+
+  // Toggle terminal display
+  window.addEventListener('toggle-terminal', () => {
+    if (!container) return;
+    isVisible = !isVisible;
+    if (isVisible) {
+      container.classList.remove('translate-y-full');
+      // Scroll to bottom on show
+      setTimeout(() => {
+        if (body) body.scrollTop = body.scrollHeight;
+      }, 50);
+    } else {
+      container.classList.add('translate-y-full');
+    }
+  });
+
+  // Minimize button click
+  if (minimizeBtn) {
+    minimizeBtn.addEventListener('click', () => {
+      window.dispatchEvent(new CustomEvent('toggle-terminal'));
+    });
+  }
+
+  // Clear button click
+  if (clearBtn && linesContainer) {
+    clearBtn.addEventListener('click', () => {
+      linesContainer.innerHTML = '<div class="text-zinc-400">$ ready_</div>';
+    });
+  }
+
+  // Handle incoming logs
+  window.addEventListener('converter-log', (event: any) => {
+    const { type, text } = event.detail;
+    if (!linesContainer || !container) return;
+
+    // Show terminal automatically on activity
+    if (!isVisible) {
+      isVisible = true;
+      container.classList.remove('translate-y-full');
+    }
+
+    // Remove the cursor prompt if it is the last line
+    const lastChild = linesContainer.lastElementChild;
+    if (lastChild && lastChild.textContent?.includes('$ ready_')) {
+      linesContainer.removeChild(lastChild);
+    }
+
+    const logDiv = document.createElement('div');
+    const timestamp = new Date().toLocaleTimeString().split(' ')[0];
+    
+    let colorClass = 'text-zinc-300';
+    let prefix = '[info]';
+
+    switch (type) {
+      case 'command':
+        colorClass = 'text-sky-400 font-semibold';
+        prefix = '$';
+        break;
+      case 'success':
+        colorClass = 'text-emerald-400';
+        prefix = '[success]';
+        break;
+      case 'error':
+        colorClass = 'text-rose-500 font-medium';
+        prefix = '[error]';
+        break;
+      case 'warning':
+        colorClass = 'text-amber-500';
+        prefix = '[warning]';
+        break;
+    }
+
+    if (type === 'command') {
+      logDiv.className = colorClass;
+      logDiv.innerHTML = `${prefix} ${text}`;
+    } else {
+      logDiv.className = colorClass;
+      logDiv.innerHTML = `<span class="text-zinc-600">${timestamp}</span> <span class="opacity-75">${prefix}</span> ${text}`;
+    }
+
+    linesContainer.appendChild(logDiv);
+
+    // Append cursor back
+    const cursor = document.createElement('div');
+    cursor.className = 'text-zinc-400';
+    cursor.textContent = '$ ready_';
+    linesContainer.appendChild(cursor);
+
+    // Auto-scroll to bottom
+    if (body) {
+      body.scrollTop = body.scrollHeight;
+    }
+  });
+</script>

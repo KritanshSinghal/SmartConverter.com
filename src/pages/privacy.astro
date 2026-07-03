@@ -1,0 +1,75 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+	title="Privacy Policy — Smart Converter" 
+	description="Read the privacy policy of Smart Converter. Our local file converter processes all files in your browser with zero remote uploads."
+	canonicalUrl="https://smartconvetr.com/privacy"
+>
+	<Header />
+
+	<main class="flex-grow w-full max-w-[800px] mx-auto px-lg py-3xl flex flex-col justify-center">
+		<!-- Page Header -->
+		<div class="mb-2xl text-center md:text-left">
+			<h1 class="text-xs font-mono font-medium text-mute uppercase tracking-widest mb-xxs">Data Protection</h1>
+			<h2 class="text-3xl sm:text-4xl font-sans font-semibold text-ink tracking-tight">Privacy Policy</h2>
+			<p class="mt-sm text-sm text-body max-w-[600px]">
+				Smart Converter is built around a simple, absolute privacy standard: your data belongs to you, and we never access or upload it.
+			</p>
+		</div>
+
+		<!-- Policy Content -->
+		<div class="space-y-xl text-sm text-body leading-relaxed">
+			<section class="space-y-sm">
+				<h3 class="text-base font-semibold text-ink">1. Zero Server-Side File Processing</h3>
+				<p>
+					Every operation performed inside the Smart Converter workspace (including image formats compression, audio transcoding, video compiling, and PDF modifications) runs entirely on your local CPU and GPU.
+				</p>
+				<p>
+					Your documents, images, and clips are loaded directly into browser memory (RAM) and are converted using client-side JavaScript, Web Workers, and WebAssembly modules. We do not operate any file storage, backend conversion nodes, or remote staging databases.
+				</p>
+			</section>
+
+			<section class="space-y-sm pt-lg border-t border-hairline">
+				<h3 class="text-base font-semibold text-ink">2. Information Collection & Tracking</h3>
+				<p>
+					Because all files remain local to your computer, Smart Converter does not collect:
+				</p>
+				<ul class="list-disc pl-md space-y-xxs text-xs text-mute">
+					<li>Uploaded file contents or formats.</li>
+					<li>Individual conversion rates or quantities.</li>
+					<li>Personally identifiable information (PII) linked to your files.</li>
+				</ul>
+				<p>
+					We do not use tracking cookies to build user profiles. We do not sell, rent, or share user data with advertising networks or third-party marketing firms.
+				</p>
+			</section>
+
+			<section class="space-y-sm pt-lg border-t border-hairline">
+				<h3 class="text-base font-semibold text-ink">3. Currency Conversion API Calls</h3>
+				<p>
+					When using the currency converter module, live exchange rates are fetched from our public endpoints. These requests contain no user identity or transaction history. We only fetch exchange ratios to perform calculations locally on your screen.
+				</p>
+			</section>
+
+			<section class="space-y-sm pt-lg border-t border-hairline">
+				<h3 class="text-base font-semibold text-ink">4. Third-Party Integrations</h3>
+				<p>
+					This site is hosted as a static web application on global CDN nodes. Static hosting environments automatically log basic network parameters (such as IP address, user-agent, and request timestamp) for security audits and performance tuning. These server logs are standard across the internet and are not correlated with file data.
+				</p>
+			</section>
+
+			<section class="space-y-sm pt-lg border-t border-hairline">
+				<h3 class="text-base font-semibold text-ink">5. Changes to This Policy</h3>
+				<p>
+					We may update this privacy statement occasionally to reflect modifications in local libraries or system tools. We advise users to review this page periodically to stay informed about our data handling protocols.
+				</p>
+			</section>
+		</div>
+	</main>
+
+	<Footer />
+</Layout>

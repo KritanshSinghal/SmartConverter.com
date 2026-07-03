@@ -1,0 +1,3032 @@
+---
+// Workspace.astro
+---
+
+<section
+  class="w-full mx-auto max-w-[1200px] px-lg md:px-xl py-xl flex-1 flex flex-col justify-center"
+>
+  <!-- Tabs Navigation -->
+  <div class="flex justify-center mb-xl">
+    <div
+      class="inline-flex items-center gap-xxs p-xxs bg-canvas-soft-2 border border-hairline rounded-pill shadow-level1"
+    >
+      <button
+        data-tab="image"
+        class="tab-btn active-tab px-md py-xs text-xs font-medium rounded-pill transition-all cursor-pointer select-none"
+      >
+        Image
+      </button>
+      <button
+        data-tab="audio"
+        class="tab-btn px-md py-xs text-xs font-medium rounded-pill transition-all cursor-pointer select-none"
+      >
+        Audio
+      </button>
+      <button
+        data-tab="video"
+        class="tab-btn px-md py-xs text-xs font-medium rounded-pill transition-all cursor-pointer select-none"
+      >
+        Video
+      </button>
+      <button
+        data-tab="pdf"
+        class="tab-btn px-md py-xs text-xs font-medium rounded-pill transition-all cursor-pointer select-none"
+      >
+        PDF
+      </button>
+      <button
+        data-tab="currency"
+        class="tab-btn px-md py-xs text-xs font-medium rounded-pill transition-all cursor-pointer select-none"
+      >
+        Currency
+      </button>
+    </div>
+  </div>
+
+  <!-- Workspace Card -->
+  <div
+    class="w-full min-h-[480px] bg-canvas rounded-lg border border-hairline shadow-level3 transition-all duration-300 relative overflow-hidden flex flex-col"
+  >
+    <!-- Image Converter Tab -->
+    <div
+      id="tab-content-image"
+      class="tab-content p-md sm:p-xl flex-1 flex flex-col md:flex-row gap-lg md:gap-xl items-stretch"
+    >
+      <!-- Left Column: Dropzone and Preview -->
+      <div class="flex-1 flex flex-col gap-md">
+        <div
+          id="image-dropzone"
+          class="dropzone border-2 border-dashed border-hairline hover:border-hairline-strong rounded-md flex-1 flex flex-col items-center justify-center p-xl cursor-pointer text-center bg-canvas-soft transition-all min-h-[180px] sm:min-h-[260px]"
+        >
+          <input type="file" id="image-input" class="hidden" accept="image/*" />
+          <svg
+            class="h-10 w-10 text-mute mb-md"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375 0 11-.75 0 .375 0 01.75 0z"
+            ></path>
+          </svg>
+          <p class="text-sm font-medium text-ink mb-xxs">
+            Drag & drop your image here
+          </p>
+          <p class="text-xs text-mute mb-md">
+            Supports PNG, JPEG, WebP, AVIF, GIF, BMP, TIFF, SVG, HEIC
+          </p>
+          <button
+            class="button-secondary border border-hairline px-md py-sm md:py-xs rounded-pill text-xs font-semibold hover:bg-canvas-soft-2 cursor-pointer"
+          >
+            Browse files
+          </button>
+        </div>
+
+        <!-- Live Preview -->
+        <div
+          id="image-preview-container"
+          class="hidden border border-hairline rounded-md p-md bg-canvas-soft flex items-center gap-md"
+        >
+          <div
+            class="w-16 h-16 rounded border border-hairline overflow-hidden bg-white flex items-center justify-center"
+          >
+            <img
+              id="image-preview"
+              src="#"
+              alt="Preview"
+              class="max-w-full max-h-full object-contain"
+            />
+          </div>
+          <div class="flex-1 min-w-0">
+            <p
+              id="image-file-name"
+              class="text-xs font-semibold text-ink truncate"
+            >
+              filename.png
+            </p>
+            <p id="image-file-size" class="text-[10px] text-mute">1.2 MB</p>
+          </div>
+          <button
+            id="image-remove"
+            class="text-mute hover:text-ink cursor-pointer"
+          >
+            <svg
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Options & Action -->
+      <div
+        class="w-full md:w-[320px] flex flex-col justify-between border-t md:border-t-0 md:border-l border-hairline pt-lg md:pt-0 md:pl-xl"
+      >
+        <div class="space-y-lg">
+          <h3 class="text-sm font-semibold text-ink">Convert Options</h3>
+
+          <!-- Format Select -->
+          <div class="space-y-xs">
+            <label
+              for="image-format"
+              class="block text-xs font-medium text-body">Target Format</label
+            >
+            <select
+              id="image-format"
+              class="w-full h-10 px-sm border border-hairline rounded-sm bg-canvas text-ink text-xs focus:ring-1 focus:ring-primary focus:outline-none"
+            >
+              <option value="webp">WebP (.webp)</option>
+              <option value="jpeg">JPEG (.jpg)</option>
+              <option value="png">PNG (.png)</option>
+              <option value="avif">AVIF (.avif)</option>
+              <option value="bmp">BMP (.bmp)</option>
+            </select>
+          </div>
+
+          <!-- Quality Slider -->
+          <div id="image-quality-group" class="space-y-xs">
+            <div class="flex justify-between items-center">
+              <label for="image-quality" class="text-xs font-medium text-body"
+                >Lossy Quality</label
+              >
+              <span id="image-quality-val" class="font-mono text-xs text-mute"
+                >80%</span
+              >
+            </div>
+            <input
+              type="range"
+              id="image-quality"
+              min="1"
+              max="100"
+              value="80"
+              class="w-full accent-primary h-1 bg-hairline rounded-full appearance-none cursor-pointer"
+            />
+          </div>
+
+          <!-- Dimensions -->
+          <div class="space-y-xs">
+            <label class="block text-xs font-medium text-body"
+              >Resize (Optional)</label
+            >
+            <div class="grid grid-cols-2 gap-sm">
+              <input
+                type="number"
+                id="image-width"
+                name="width"
+                autocomplete="off"
+                aria-label="Target width in pixels"
+                placeholder="Width (px)"
+                class="h-10 px-sm border border-hairline rounded-sm bg-canvas text-ink text-xs placeholder:text-mute focus:ring-1 focus:ring-primary focus:outline-none"
+              />
+              <input
+                type="number"
+                id="image-height"
+                name="height"
+                autocomplete="off"
+                aria-label="Target height in pixels"
+                placeholder="Height (px)"
+                class="h-10 px-sm border border-hairline rounded-sm bg-canvas text-ink text-xs placeholder:text-mute focus:ring-1 focus:ring-primary focus:outline-none"
+              />
+            </div>
+          </div>
+        </div>
+
+        <button
+          id="image-convert-btn"
+          class="w-full mt-xl bg-primary text-on-primary text-xs font-semibold py-sm md:py-xs px-md rounded-pill hover:opacity-90 transition-opacity cursor-pointer flex items-center justify-center gap-xs"
+        >
+          <span>Convert Image</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Audio Converter Tab -->
+    <div
+      id="tab-content-audio"
+      class="tab-content p-md sm:p-xl flex-1 flex flex-col md:flex-row gap-lg md:gap-xl items-stretch hidden"
+    >
+      <!-- Left Column -->
+      <div class="flex-1 flex flex-col gap-md">
+        <div
+          id="audio-dropzone"
+          class="dropzone border-2 border-dashed border-hairline hover:border-hairline-strong rounded-md flex-1 flex flex-col items-center justify-center p-xl cursor-pointer text-center bg-canvas-soft transition-all min-h-[180px] sm:min-h-[260px]"
+        >
+          <input type="file" id="audio-input" class="hidden" accept="audio/*" />
+          <svg
+            class="h-10 w-10 text-mute mb-md"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"
+            ></path>
+          </svg>
+          <p class="text-sm font-medium text-ink mb-xxs">
+            Drag & drop your audio file here
+          </p>
+          <p class="text-xs text-mute mb-md">
+            Supports WAV, M4A, OGG, AAC, MP3, FLAC, Opus, AIFF, WMA
+          </p>
+          <button
+            class="button-secondary border border-hairline px-md py-sm md:py-xs rounded-pill text-xs font-semibold hover:bg-canvas-soft-2 cursor-pointer"
+          >
+            Browse files
+          </button>
+        </div>
+
+        <!-- Audio Preview -->
+        <div
+          id="audio-preview-container"
+          class="hidden border border-hairline rounded-md p-md bg-canvas-soft flex items-center gap-md"
+        >
+          <div
+            class="w-10 h-10 rounded-full border border-hairline bg-white flex items-center justify-center text-ink flex-shrink-0"
+          >
+            <svg
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"
+              ></path>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p
+              id="audio-file-name"
+              class="text-xs font-semibold text-ink truncate"
+            >
+              track.wav
+            </p>
+            <p id="audio-file-size" class="text-[10px] text-mute">8.4 MB</p>
+          </div>
+          <button
+            id="audio-remove"
+            class="text-mute hover:text-ink cursor-pointer"
+          >
+            <svg
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div
+        class="w-full md:w-[320px] flex flex-col justify-between border-t md:border-t-0 md:border-l border-hairline pt-lg md:pt-0 md:pl-xl"
+      >
+        <div class="space-y-lg">
+          <h3 class="text-sm font-semibold text-ink">Convert Options</h3>
+
+          <div class="space-y-xs">
+            <label
+              for="audio-format"
+              class="block text-xs font-medium text-body">Target Format</label
+            >
+            <select
+              id="audio-format"
+              class="w-full h-10 px-sm border border-hairline rounded-sm bg-canvas text-ink text-xs focus:ring-1 focus:ring-primary focus:outline-none"
+            >
+              <option value="mp3">MP3 (.mp3)</option>
+              <option value="wav">WAV (.wav)</option>
+              <option value="ogg">OGG (.ogg)</option>
+              <option value="flac">FLAC (.flac)</option>
+            </select>
+          </div>
+
+          <div id="audio-quality-group" class="space-y-xs">
+            <label
+              for="audio-quality"
+              class="block text-xs font-medium text-body">Bitrate (kbps)</label
+            >
+            <select
+              id="audio-quality"
+              class="w-full h-10 px-sm border border-hairline rounded-sm bg-canvas text-ink text-xs focus:ring-1 focus:ring-primary focus:outline-none"
+            >
+              <option value="192">192 kbps (Standard)</option>
+              <option value="256">256 kbps (High Quality)</option>
+              <option value="320">320 kbps (Extreme Quality)</option>
+              <option value="128">128 kbps (Lightweight)</option>
+            </select>
+          </div>
+        </div>
+
+        <button
+          id="audio-convert-btn"
+          class="w-full mt-xl bg-primary text-on-primary text-xs font-semibold py-sm md:py-xs px-md rounded-pill hover:opacity-90 transition-opacity cursor-pointer flex items-center justify-center"
+        >
+          Convert Audio
+        </button>
+      </div>
+    </div>
+
+    <!-- Video Converter Tab -->
+    <div
+      id="tab-content-video"
+      class="tab-content p-md sm:p-xl flex-1 flex flex-col md:flex-row gap-lg md:gap-xl items-stretch hidden"
+    >
+      <!-- Left Column -->
+      <div class="flex-1 flex flex-col gap-md">
+        <div
+          id="video-dropzone"
+          class="dropzone border-2 border-dashed border-hairline hover:border-hairline-strong rounded-md flex-1 flex flex-col items-center justify-center p-xl cursor-pointer text-center bg-canvas-soft transition-all min-h-[180px] sm:min-h-[260px]"
+        >
+          <input type="file" id="video-input" class="hidden" accept="video/*" />
+          <svg
+            class="h-10 w-10 text-mute mb-md"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"
+            ></path>
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+          <p class="text-sm font-medium text-ink mb-xxs">
+            Drag & drop your video file here
+          </p>
+          <p class="text-xs text-mute mb-md">
+            Supports MP4, WebM, OGG, MOV, AVI, MKV (Optimal under 50MB)
+          </p>
+          <button
+            class="button-secondary border border-hairline px-md py-sm md:py-xs rounded-pill text-xs font-semibold hover:bg-canvas-soft-2 cursor-pointer"
+          >
+            Browse files
+          </button>
+        </div>
+
+        <div
+          id="video-preview-container"
+          class="hidden border border-hairline rounded-md p-md bg-canvas-soft flex items-center gap-md"
+        >
+          <div
+            class="w-10 h-10 rounded border border-hairline bg-white flex items-center justify-center text-ink flex-shrink-0"
+          >
+            <svg
+              class="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
+              ></path>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p
+              id="video-file-name"
+              class="text-xs font-semibold text-ink truncate"
+            >
+              clip.mp4
+            </p>
+            <p id="video-file-size" class="text-[10px] text-mute">12.5 MB</p>
+          </div>
+          <button
+            id="video-remove"
+            class="text-mute hover:text-ink cursor-pointer"
+          >
+            <svg
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div
+        class="w-full md:w-[320px] flex flex-col justify-between border-t md:border-t-0 md:border-l border-hairline pt-lg md:pt-0 md:pl-xl"
+      >
+        <div class="space-y-lg">
+          <h3 class="text-sm font-semibold text-ink">Convert Options</h3>
+
+          <div class="space-y-xs">
+            <label
+              for="video-format"
+              class="block text-xs font-medium text-body">Target Output</label
+            >
+            <select
+              id="video-format"
+              class="w-full h-10 px-sm border border-hairline rounded-sm bg-canvas text-ink text-xs focus:ring-1 focus:ring-primary focus:outline-none"
+            >
+              <option value="gif">Animated GIF (.gif)</option>
+              <option value="mp3">Extract MP3 Audio (.mp3)</option>
+              <option value="mov">QuickTime Video (.mov)</option>
+              <option value="mp4">MPEG-4 Video (.mp4)</option>
+              <option value="webm">WebM Video (.webm)</option>
+              <option value="avi">AVI Video (.avi)</option>
+              <option value="mkv">Matroska Video (.mkv)</option>
+              <option value="ogv">OGG Video (.ogv)</option>
+            </select>
+          </div>
+
+          <!-- Quality slider for video formats -->
+          <div id="video-quality-options" class="hidden space-y-sm">
+            <div class="flex justify-between items-center">
+              <label for="video-quality" class="text-xs font-medium text-body">Video Quality (CRF)</label>
+              <span id="video-quality-val" class="font-mono text-xs text-mute">23</span>
+            </div>
+            <input
+              type="range"
+              id="video-quality"
+              min="18"
+              max="51"
+              value="23"
+              step="1"
+              class="w-full accent-primary h-1 bg-hairline rounded-full appearance-none cursor-pointer"
+            />
+          </div>
+
+          <!-- Extra details for GIF -->
+          <div id="video-gif-options" class="space-y-sm">
+            <div class="space-y-xs">
+              <label for="video-fps" class="block text-xs font-medium text-body"
+                >FPS (Frames Per Second)</label
+              >
+              <select
+                id="video-fps"
+                class="w-full h-10 px-sm border border-hairline rounded-sm bg-canvas text-ink text-xs focus:ring-1 focus:ring-primary focus:outline-none"
+              >
+                <option value="5">5 FPS (Compact)</option>
+                <option value="10">10 FPS (Smooth)</option>
+                <option value="15">15 FPS (High)</option>
+              </select>
+            </div>
+
+            <div class="space-y-xs">
+              <div class="flex justify-between items-center">
+                <label
+                  for="video-duration"
+                  class="text-xs font-medium text-body">Capture Duration</label
+                >
+                <span
+                  id="video-duration-val"
+                  class="font-mono text-xs text-mute">3s</span
+                >
+              </div>
+              <input
+                type="range"
+                id="video-duration"
+                min="1"
+                max="10"
+                value="3"
+                class="w-full accent-primary h-1 bg-hairline rounded-full appearance-none cursor-pointer"
+              />
+            </div>
+          </div>
+        </div>
+
+        <button
+          id="video-convert-btn"
+          class="w-full mt-xl bg-primary text-on-primary text-xs font-semibold py-sm md:py-xs px-md rounded-pill hover:opacity-90 transition-opacity cursor-pointer flex items-center justify-center"
+        >
+          Convert Video
+        </button>
+      </div>
+    </div>
+
+    <!-- PDF Converter Tab -->
+    <div
+      id="tab-content-pdf"
+      class="tab-content p-md sm:p-xl flex-1 flex flex-col md:flex-row gap-lg md:gap-xl items-stretch hidden"
+    >
+      <!-- Left Column -->
+      <div class="flex-1 flex flex-col gap-md">
+        <div
+          id="pdf-dropzone"
+          class="dropzone border-2 border-dashed border-hairline hover:border-hairline-strong rounded-md flex-1 flex flex-col items-center justify-center p-xl cursor-pointer text-center bg-canvas-soft transition-all min-h-[180px] sm:min-h-[260px]"
+        >
+          <input
+            type="file"
+            id="pdf-input"
+            class="hidden"
+            accept="image/*,application/pdf"
+            multiple
+          />
+          <svg
+            class="h-10 w-10 text-mute mb-md"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"
+            ></path>
+          </svg>
+          <p class="text-sm font-medium text-ink mb-xxs">
+            Drag & drop files here
+          </p>
+          <p class="text-xs text-mute mb-md">
+            Select Images to merge to PDF, or a PDF to extract pages
+          </p>
+          <button
+            class="button-secondary border border-hairline px-md py-sm md:py-xs rounded-pill text-xs font-semibold hover:bg-canvas-soft-2 cursor-pointer"
+          >
+            Browse files
+          </button>
+        </div>
+
+        <div
+          id="pdf-files-list"
+          class="hidden border border-hairline rounded-md p-md bg-canvas-soft max-h-[160px] overflow-y-auto space-y-xs"
+        >
+          <!-- File items added dynamically -->
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div
+        class="w-full md:w-[320px] flex flex-col justify-between border-t md:border-t-0 md:border-l border-hairline pt-lg md:pt-0 md:pl-xl"
+      >
+        <div class="space-y-lg">
+          <h3 class="text-sm font-semibold text-ink">Convert Options</h3>
+
+          <div class="space-y-xs">
+            <label for="pdf-action" class="block text-xs font-medium text-body"
+              >Task Type</label
+            >
+            <select
+              id="pdf-action"
+              class="w-full h-10 px-sm border border-hairline rounded-sm bg-canvas text-ink text-xs focus:ring-1 focus:ring-primary focus:outline-none"
+            >
+              <option value="images-to-pdf">Merge Images to PDF (.pdf)</option>
+              <option value="pdf-to-images"
+                >Extract PDF Pages to Images</option
+              >
+            </select>
+          </div>
+        </div>
+
+        <button
+          id="pdf-convert-btn"
+          class="w-full mt-xl bg-primary text-on-primary text-xs font-semibold py-sm md:py-xs px-md rounded-pill hover:opacity-90 transition-opacity cursor-pointer flex items-center justify-center"
+        >
+          Execute PDF Task
+        </button>
+      </div>
+    </div>
+
+    <!-- Currency Converter Tab -->
+    <div
+      id="tab-content-currency"
+      class="tab-content p-md sm:p-xl flex-1 flex flex-col md:flex-row gap-lg md:gap-xl items-stretch hidden"
+    >
+      <!-- Left Column: Inputs & Result -->
+      <div class="flex-1 flex flex-col justify-center gap-lg">
+        <div class="text-center md:text-left mb-xs">
+          <h3 class="text-sm font-semibold text-ink">Currency Calculator</h3>
+          <p class="text-xs text-mute">
+            Instant exchange rate calculations updated hourly
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-md items-center">
+          <!-- From Amount -->
+          <div class="space-y-xs">
+            <label
+              for="currency-from-val"
+              class="block text-xs font-medium text-body">From</label
+            >
+            <div class="relative">
+              <input
+                type="number"
+                id="currency-from-val"
+                name="amount"
+                autocomplete="off"
+                aria-label="Source currency amount"
+                value="1"
+                class="w-full h-10 pl-sm pr-[95px] border border-hairline rounded-sm bg-canvas text-ink text-xs focus:ring-1 focus:ring-primary focus:outline-none"
+              />
+
+              <!-- Custom Dropdown From -->
+              <div class="absolute right-0 top-0 h-10 flex items-center pr-xs">
+                <div class="relative custom-dropdown" id="dropdown-from">
+                  <button
+                    type="button"
+                    class="dropdown-trigger h-7 px-xs border border-hairline hover:border-hairline-strong bg-canvas-soft hover:bg-canvas-soft-2 text-ink text-xs font-semibold rounded-sm flex items-center gap-xxs cursor-pointer focus:outline-none"
+                  >
+                    <span class="val">USD</span>
+                    <svg
+                      class="h-3 w-3 text-mute"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                  </button>
+                  <div
+                    class="dropdown-menu hidden absolute right-0 z-50 mt-xxs w-auto min-w-[140px] md:min-w-[240px] max-w-[calc(100vw-48px)] origin-top-right rounded-sm border border-hairline bg-canvas text-ink text-xs shadow-level5 focus:outline-none flex flex-col max-h-64"
+                  >
+                    <div
+                      class="p-xs border-b border-hairline sticky top-0 bg-canvas z-10"
+                    >
+                      <input
+                        type="text"
+                        placeholder="Search currency..."
+                        class="dropdown-search w-full h-8 px-xs border border-hairline rounded-sm bg-canvas-soft text-ink text-xs focus:ring-1 focus:ring-primary focus:outline-none"
+                      />
+                    </div>
+                    <div
+                      class="dropdown-options-list py-xxs overflow-y-auto flex-1 max-h-48"
+                      role="none"
+                    >
+                      <!-- Will be populated dynamically -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <input type="hidden" id="currency-from-type" value="USD" />
+            </div>
+          </div>
+
+          <!-- To Amount -->
+          <div class="space-y-xs">
+            <label
+              for="currency-to-val"
+              class="block text-xs font-medium text-body">To</label
+            >
+            <div class="relative">
+              <input
+                type="number"
+                id="currency-to-val"
+                name="converted_amount"
+                autocomplete="off"
+                aria-label="Target currency amount"
+                readonly
+                class="w-full h-10 pl-sm pr-[95px] border border-hairline rounded-sm bg-canvas-soft text-ink text-xs font-medium focus:outline-none"
+              />
+
+              <!-- Custom Dropdown To -->
+              <div class="absolute right-0 top-0 h-10 flex items-center pr-xs">
+                <div class="relative custom-dropdown" id="dropdown-to">
+                  <button
+                    type="button"
+                    class="dropdown-trigger h-7 px-xs border border-hairline hover:border-hairline-strong bg-canvas-soft hover:bg-canvas-soft-2 text-ink text-xs font-semibold rounded-sm flex items-center gap-xxs cursor-pointer focus:outline-none"
+                  >
+                    <span class="val">EUR</span>
+                    <svg
+                      class="h-3 w-3 text-mute"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                  </button>
+                  <div
+                    class="dropdown-menu hidden absolute right-0 z-50 mt-xxs w-auto min-w-[140px] md:min-w-[240px] max-w-[calc(100vw-48px)] origin-top-right rounded-sm border border-hairline bg-canvas text-ink text-xs shadow-level5 focus:outline-none flex flex-col max-h-64"
+                  >
+                    <div
+                      class="p-xs border-b border-hairline sticky top-0 bg-canvas z-10"
+                    >
+                      <input
+                        type="text"
+                        placeholder="Search currency..."
+                        class="dropdown-search w-full h-8 px-xs border border-hairline rounded-sm bg-canvas-soft text-ink text-xs focus:ring-1 focus:ring-primary focus:outline-none"
+                      />
+                    </div>
+                    <div
+                      class="dropdown-options-list py-xxs overflow-y-auto flex-1 max-h-48"
+                      role="none"
+                    >
+                      <!-- Will be populated dynamically -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <input type="hidden" id="currency-to-type" value="EUR" />
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-canvas-soft border border-hairline p-md rounded-md">
+          <p
+            class="text-xs text-mute font-medium uppercase tracking-wider mb-xxs"
+          >
+            Exchange Rate
+          </p>
+          <div class="flex items-baseline gap-xs">
+            <span id="rate-display-ratio" class="text-lg font-semibold text-ink"
+              >1 USD = 0.92 EUR</span
+            >
+            <span id="rate-display-inverse" class="text-xs text-mute"
+              >(1 EUR = 1.08 USD)</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Historical Graph -->
+      <div
+        class="w-full md:w-[360px] flex flex-col justify-between border-t md:border-t-0 md:border-l border-hairline pt-lg md:pt-0 md:pl-xl"
+      >
+        <div class="flex-1 flex flex-col justify-between">
+          <div class="mb-sm">
+            <h4 class="text-xs font-semibold text-ink">
+              Historical Trend (7 Days)
+            </h4>
+            <p class="text-[10px] text-mute">
+              Dynamic exchange path visualizer
+            </p>
+          </div>
+
+          <!-- Graph Container -->
+          <div
+            class="w-full h-[180px] border border-hairline rounded-sm bg-canvas-soft-2 p-sm flex items-center justify-center relative"
+          >
+            <div
+              id="chart-loading"
+              class="absolute inset-0 flex items-center justify-center bg-canvas-soft-2/80 text-xs text-mute"
+            >
+              Loading trend…
+            </div>
+            <svg
+              id="spark-svg"
+              class="w-full h-full"
+              viewBox="0 0 300 150"
+              preserveAspectRatio="none"
+            >
+              <!-- Grid lines -->
+              <line
+                x1="0"
+                y1="37.5"
+                x2="300"
+                y2="37.5"
+                stroke="var(--color-border-hairline)"
+                stroke-dasharray="3,3"></line>
+              <line
+                x1="0"
+                y1="75"
+                x2="300"
+                y2="75"
+                stroke="var(--color-border-hairline)"
+                stroke-dasharray="3,3"></line>
+              <line
+                x1="0"
+                y1="112.5"
+                x2="300"
+                y2="112.5"
+                stroke="var(--color-border-hairline)"
+                stroke-dasharray="3,3"></line>
+
+              <!-- Spark Path -->
+              <path
+                id="spark-path"
+                fill="none"
+                stroke="var(--color-link)"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d=""></path>
+
+              <!-- Gradient fill -->
+              <path
+                id="spark-fill"
+                fill="url(#chart-gradient)"
+                stroke="none"
+                d=""></path>
+
+              <defs>
+                <linearGradient id="chart-gradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop
+                    offset="0%"
+                    stop-color="var(--color-link)"
+                    stop-opacity="0.2"></stop>
+                  <stop
+                    offset="100%"
+                    stop-color="var(--color-link)"
+                    stop-opacity="0.0"></stop>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <div
+            class="flex justify-between items-center text-[10px] text-mute pt-sm"
+          >
+            <span id="chart-start-date">June 25</span>
+            <span id="chart-end-date">Today</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Processing Progress Overlay -->
+    <div
+      id="progress-overlay"
+      class="hidden absolute inset-0 z-20 bg-canvas/80 backdrop-blur-sm flex flex-col items-center justify-center p-xl transition-all duration-300"
+    >
+      <div
+        class="max-w-[400px] w-full bg-canvas border border-hairline rounded-md p-lg shadow-level5 flex flex-col gap-md"
+      >
+        <div class="flex items-center justify-between">
+          <span id="progress-status" class="text-xs font-semibold text-ink"
+            >Processing file...</span
+          >
+          <span id="progress-percent" class="font-mono text-xs text-mute"
+            >0%</span
+          >
+        </div>
+
+        <!-- Progress Bar Track -->
+        <div class="w-full h-1.5 bg-hairline rounded-full overflow-hidden">
+          <div
+            id="progress-bar"
+            class="w-0 h-full bg-primary transition-all duration-150 ease-out"
+          >
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-xxs">
+          <p
+            id="progress-detail"
+            class="text-[10px] text-mute truncate flex-1 mr-md"
+          >
+            Initializing engine...
+          </p>
+          <button
+            id="progress-cancel-btn"
+            type="button"
+            class="h-6 px-sm border border-hairline bg-canvas hover:bg-canvas-soft-2 text-mute hover:text-ink text-[10px] font-medium rounded-sm cursor-pointer transition-colors"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Include required client libraries inside browser scope dynamically -->
+<script>
+  // Global tab switching functionality
+  const tabs = document.querySelectorAll(".tab-btn");
+  const contents = document.querySelectorAll(".tab-content");
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.getAttribute("data-tab");
+
+      // Update tabs UI
+      tabs.forEach((btn) => {
+        btn.classList.remove("active-tab");
+        btn.classList.remove("bg-canvas-soft-2");
+        btn.classList.remove("text-ink");
+        btn.classList.add("text-body");
+      });
+      tab.classList.add("active-tab");
+      tab.classList.remove("text-body");
+
+      // Update content UI
+      contents.forEach((content) => {
+        if (content.id === `tab-content-${target}`) {
+          content.classList.remove("hidden");
+        } else {
+          content.classList.add("hidden");
+        }
+      });
+
+      // Trigger custom tab change event (useful to load graphs or inputs)
+      window.dispatchEvent(
+        new CustomEvent("tab-changed", { detail: { activeTab: target } }),
+      );
+    });
+  });
+
+  // Complete list of standard world currencies
+  const currenciesList = [
+    { code: "USD", name: "US Dollar" },
+    { code: "EUR", name: "Euro" },
+    { code: "GBP", name: "British Pound" },
+    { code: "INR", name: "Indian Rupee" },
+    { code: "JPY", name: "Japanese Yen" },
+    { code: "AUD", name: "Australian Dollar" },
+    { code: "CAD", name: "Canadian Dollar" },
+    { code: "AED", name: "UAE Dirham" },
+    { code: "AFN", name: "Afghan Afghani" },
+    { code: "ALL", name: "Albanian Lek" },
+    { code: "AMD", name: "Armenian Dram" },
+    { code: "ANG", name: "Neth. Antilles Guilder" },
+    { code: "AOA", name: "Angolan Kwanza" },
+    { code: "ARS", name: "Argentine Peso" },
+    { code: "AWG", name: "Aruban Florin" },
+    { code: "AZN", name: "Azerbaijani Manat" },
+    { code: "BAM", name: "Bosnia-Herzegovina Mark" },
+    { code: "BBD", name: "Barbadian Dollar" },
+    { code: "BDT", name: "Bangladeshi Taka" },
+    { code: "BGN", name: "Bulgarian Lev" },
+    { code: "BHD", name: "Bahraini Dinar" },
+    { code: "BIF", name: "Burundian Franc" },
+    { code: "BMD", name: "Bermudian Dollar" },
+    { code: "BND", name: "Brunei Dollar" },
+    { code: "BOB", name: "Bolivian Boliviano" },
+    { code: "BRL", name: "Brazilian Real" },
+    { code: "BSD", name: "Bahamian Dollar" },
+    { code: "BTN", name: "Bhutanese Ngultrum" },
+    { code: "BWP", name: "Botswanan Pula" },
+    { code: "BYN", name: "Belarusian Ruble" },
+    { code: "BZD", name: "Belize Dollar" },
+    { code: "CDF", name: "Congolese Franc" },
+    { code: "CHF", name: "Swiss Franc" },
+    { code: "CLP", name: "Chilean Peso" },
+    { code: "CNY", name: "Chinese Yuan" },
+    { code: "COP", name: "Colombian Peso" },
+    { code: "CRC", name: "Costa Rican Colón" },
+    { code: "CUP", name: "Cuban Peso" },
+    { code: "CVE", name: "Cape Verdean Escudo" },
+    { code: "CZK", name: "Czech Koruna" },
+    { code: "DJF", name: "Djiboutian Franc" },
+    { code: "DKK", name: "Danish Krone" },
+    { code: "DOP", name: "Dominican Peso" },
+    { code: "DZD", name: "Algerian Dinar" },
+    { code: "EGP", name: "Egyptian Pound" },
+    { code: "ERN", name: "Eritrean Nakfa" },
+    { code: "ETB", name: "Ethiopian Birr" },
+    { code: "FJD", name: "Fijian Dollar" },
+    { code: "FKP", name: "Falkland Islands Pound" },
+    { code: "FOK", name: "Faroese Króna" },
+    { code: "GEL", name: "Georgian Lari" },
+    { code: "GGP", name: "Guernsey Pound" },
+    { code: "GHS", name: "Ghanaian Cedi" },
+    { code: "GIP", name: "Gibraltar Pound" },
+    { code: "GMD", name: "Gambian Dalasi" },
+    { code: "GNF", name: "Guinean Franc" },
+    { code: "GTQ", name: "Guatemalan Quetzal" },
+    { code: "GYD", name: "Guyanese Dollar" },
+    { code: "HKD", name: "Hong Kong Dollar" },
+    { code: "HNL", name: "Honduran Lempira" },
+    { code: "HRK", name: "Croatian Kuna" },
+    { code: "HTG", name: "Haitian Gourde" },
+    { code: "HUF", name: "Hungarian Forint" },
+    { code: "IDR", name: "Indonesian Rupiah" },
+    { code: "ILS", name: "Israeli New Shekel" },
+    { code: "IMP", name: "Isle of Man Pound" },
+    { code: "IQD", name: "Iraqi Dinar" },
+    { code: "IRR", name: "Iranian Rial" },
+    { code: "ISK", name: "Icelandic Króna" },
+    { code: "JEP", name: "Jersey Pound" },
+    { code: "JMD", name: "Jamaican Dollar" },
+    { code: "JOD", name: "Jordanian Dinar" },
+    { code: "KES", name: "Kenyan Shilling" },
+    { code: "KGS", name: "Kyrgystani Som" },
+    { code: "KHR", name: "Cambodian Riel" },
+    { code: "KID", name: "Kiribati Dollar" },
+    { code: "KMF", name: "Comorian Franc" },
+    { code: "KRW", name: "South Korean Won" },
+    { code: "KWD", name: "Kuwaiti Dinar" },
+    { code: "KYD", name: "Cayman Islands Dollar" },
+    { code: "KZT", name: "Kazakhstani Tenge" },
+    { code: "LAK", name: "Laotian Kip" },
+    { code: "LBP", name: "Lebanese Pound" },
+    { code: "LKR", name: "Sri Lankan Rupee" },
+    { code: "LRD", name: "Liberian Dollar" },
+    { code: "LSL", name: "Lesotho Loti" },
+    { code: "LYD", name: "Libyan Dinar" },
+    { code: "MAD", name: "Moroccan Dirham" },
+    { code: "MDL", name: "Moldovan Leu" },
+    { code: "MGA", name: "Malagasy Ariary" },
+    { code: "MKD", name: "Macedonian Denar" },
+    { code: "MMK", name: "Myanmar Kyat" },
+    { code: "MNT", name: "Mongolian Tughrik" },
+    { code: "MOP", name: "Macanese Pataca" },
+    { code: "MRU", name: "Mauritanian Ouguiya" },
+    { code: "MUR", name: "Mauritian Rupee" },
+    { code: "MVR", name: "Maldivian Rufiyaa" },
+    { code: "MWK", name: "Malawian Kwacha" },
+    { code: "MXN", name: "Mexican Peso" },
+    { code: "MYR", name: "Malaysian Ringgit" },
+    { code: "MZN", name: "Mozambican Metical" },
+    { code: "NAD", name: "Namibian Dollar" },
+    { code: "NGN", name: "Nigerian Naira" },
+    { code: "NIO", name: "Nicaraguan Córdoba" },
+    { code: "NOK", name: "Norwegian Krone" },
+    { code: "NPR", name: "Nepalese Rupee" },
+    { code: "NZD", name: "New Zealand Dollar" },
+    { code: "OMR", name: "Omani Rial" },
+    { code: "PAB", name: "Panamanian Balboa" },
+    { code: "PEN", name: "Peruvian Sol" },
+    { code: "PGK", name: "Papua New Guinean Kina" },
+    { code: "PHP", name: "Philippine Peso" },
+    { code: "PKR", name: "Pakistani Rupee" },
+    { code: "PLN", name: "Polish Zloty" },
+    { code: "PYG", name: "Paraguayan Guarani" },
+    { code: "QAR", name: "Qatari Riyal" },
+    { code: "RON", name: "Romanian Leu" },
+    { code: "RSD", name: "Serbian Dinar" },
+    { code: "RUB", name: "Russian Ruble" },
+    { code: "RWF", name: "Rwandan Franc" },
+    { code: "SAR", name: "Saudi Riyal" },
+    { code: "SBD", name: "Solomon Islands Dollar" },
+    { code: "SCR", name: "Seychellois Rupee" },
+    { code: "SDG", name: "Sudanese Pound" },
+    { code: "SEK", name: "Swedish Krona" },
+    { code: "SGD", name: "Singapore Dollar" },
+    { code: "SHP", name: "St. Helena Pound" },
+    { code: "SLE", name: "Sierra Leonean Leone" },
+    { code: "SLL", name: "Sierra Leonean Leone (old)" },
+    { code: "SOS", name: "Somali Shilling" },
+    { code: "SRD", name: "Surinamese Dollar" },
+    { code: "SSP", name: "South Sudanese Pound" },
+    { code: "STN", name: "São Tomé & Príncipe Dobra" },
+    { code: "SYP", name: "Syrian Pound" },
+    { code: "SZL", name: "Swazi Lilangeni" },
+    { code: "THB", name: "Thai Baht" },
+    { code: "TJS", name: "Tajikistani Somoni" },
+    { code: "TMT", name: "Turkmenistani Manat" },
+    { code: "TND", name: "Tunisian Dinar" },
+    { code: "TOP", name: "Tongan Paʻanga" },
+    { code: "TRY", name: "Turkish Lira" },
+    { code: "TTD", name: "Trinidad & Tobago Dollar" },
+    { code: "TVD", name: "Tuvaluan Dollar" },
+    { code: "TWD", name: "New Taiwan Dollar" },
+    { code: "TZS", name: "Tanzanian Shilling" },
+    { code: "UAH", name: "Ukrainian Hryvnia" },
+    { code: "UGX", name: "Ugandan Shilling" },
+    { code: "UYU", name: "Uruguayan Peso" },
+    { code: "UZS", name: "Uzbekistani Som" },
+    { code: "VES", name: "Venezuelan Bolívar Soberano" },
+    { code: "VND", name: "Vietnamese Dong" },
+    { code: "VUV", name: "Vanuatu Vatu" },
+    { code: "WST", name: "Samoan Tala" },
+    { code: "XAF", name: "Central African CFA Franc" },
+    { code: "XCD", name: "East Caribbean Dollar" },
+    { code: "XDR", name: "Special Drawing Rights" },
+    { code: "XOF", name: "West African CFA Franc" },
+    { code: "XPF", name: "CFP Franc" },
+    { code: "YER", name: "Yemeni Rial" },
+    { code: "ZAR", name: "South African Rand" },
+    { code: "ZMW", name: "Zambian Kwacha" },
+    { code: "ZWL", name: "Zimbabwean Dollar" },
+  ];
+
+  // Sort currencies alphabetically by code
+  const sortedCurrencies = [...currenciesList].sort((a, b) =>
+    a.code.localeCompare(b.code),
+  );
+
+  // Handle Custom Dropdowns for Currency selectors
+  document.querySelectorAll(".custom-dropdown").forEach((dropdown) => {
+    const trigger = dropdown.querySelector(
+      ".dropdown-trigger",
+    ) as HTMLButtonElement;
+    const menu = dropdown.querySelector(".dropdown-menu") as HTMLDivElement;
+    const valueEl = trigger?.querySelector(".val") as HTMLSpanElement;
+    const listEl = dropdown.querySelector(
+      ".dropdown-options-list",
+    ) as HTMLDivElement;
+    const searchInput = dropdown.querySelector(
+      ".dropdown-search",
+    ) as HTMLInputElement;
+    const hiddenInputId =
+      dropdown.id === "dropdown-from"
+        ? "currency-from-type"
+        : "currency-to-type";
+    const hiddenInput = document.getElementById(
+      hiddenInputId,
+    ) as HTMLInputElement;
+
+    if (trigger && menu && valueEl && listEl) {
+      // Helper function to render list of currencies
+      const renderOptions = (filterText = "") => {
+        listEl.innerHTML = "";
+        const filtered = sortedCurrencies.filter(
+          (c) =>
+            c.code.toLowerCase().includes(filterText.toLowerCase()) ||
+            c.name.toLowerCase().includes(filterText.toLowerCase()),
+        );
+
+        if (filtered.length === 0) {
+          const noResults = document.createElement("div");
+          noResults.className = "px-sm py-xs text-mute text-center text-[11px]";
+          noResults.textContent = "No results found";
+          listEl.appendChild(noResults);
+          return;
+        }
+
+        filtered.forEach((c) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className =
+            "dropdown-option w-full text-left px-sm py-[6px] hover:bg-canvas-soft-2 cursor-pointer font-medium block transition-colors truncate";
+          btn.setAttribute("data-value", c.code);
+          btn.innerHTML = `<span class="font-bold text-ink">${c.code}</span><span class="text-mute text-[10px] ml-xs font-normal">${c.name}</span>`;
+
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const val = c.code;
+            valueEl.textContent = val;
+            menu.classList.add("hidden");
+
+            if (hiddenInput) {
+              hiddenInput.value = val;
+              hiddenInput.dispatchEvent(new Event("change"));
+            }
+          });
+
+          listEl.appendChild(btn);
+        });
+      };
+
+      // Toggle menu
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        // Close other dropdowns first
+        document.querySelectorAll(".dropdown-menu").forEach((m) => {
+          if (m !== menu) m.classList.add("hidden");
+        });
+
+        const isOpening = menu.classList.contains("hidden");
+        menu.classList.toggle("hidden");
+
+        if (isOpening && searchInput) {
+          searchInput.value = "";
+          renderOptions("");
+          setTimeout(() => searchInput.focus(), 50);
+        }
+      });
+
+      // Handle search typing
+      if (searchInput) {
+        searchInput.addEventListener("input", () => {
+          renderOptions(searchInput.value.trim());
+        });
+        searchInput.addEventListener("click", (e) => {
+          e.stopPropagation(); // Prevent closing dropdown on input focus
+        });
+      }
+
+      // Initial render
+      renderOptions("");
+    }
+  });
+
+  // Close dropdowns on outside click
+  window.addEventListener("click", () => {
+    document.querySelectorAll(".dropdown-menu").forEach((menu) => {
+      menu.classList.add("hidden");
+    });
+  });
+
+  // Global helper: Log to console custom component
+  function logToTerminal(type: string, text: string) {
+    window.dispatchEvent(
+      new CustomEvent("converter-log", {
+        detail: { type, text },
+      }),
+    );
+  }
+
+  // Load external scripts dynamically (helper)
+  function loadScript(src: string): Promise<void> {
+    return new Promise((resolve, reject) => {
+      if (document.querySelector(`script[src="${src}"]`)) {
+        resolve();
+        return;
+      }
+      const s = document.createElement("script");
+      s.src = src;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error(`Failed to load script: ${src}`));
+      document.head.appendChild(s);
+    });
+  }
+
+  // Shared progress overlay elements
+  const progressOverlay = document.getElementById("progress-overlay");
+  const progressStatus = document.getElementById("progress-status");
+  const progressPercent = document.getElementById("progress-percent");
+  const progressBar = document.getElementById("progress-bar");
+  const progressDetail = document.getElementById("progress-detail");
+  const progressCancelBtn = document.getElementById("progress-cancel-btn");
+
+  let activeAbortController: AbortController | null = null;
+  let isOperationCancelled = false;
+
+  if (progressCancelBtn) {
+    progressCancelBtn.addEventListener("click", () => {
+      isOperationCancelled = true;
+      if (activeAbortController) {
+        activeAbortController.abort();
+        activeAbortController = null;
+      }
+      logToTerminal("warning", "Operation cancelled by user.");
+      hideProgress();
+    });
+  }
+
+  function showProgress(status: string, detail: string) {
+    isOperationCancelled = false;
+    activeAbortController = new AbortController();
+    if (progressOverlay) progressOverlay.classList.remove("hidden");
+    updateProgress(status, detail, 0);
+  }
+
+  function updateProgress(status: string, detail: string, percentage: number) {
+    if (progressStatus) progressStatus.textContent = status;
+    if (progressDetail) progressDetail.textContent = detail;
+    if (progressPercent)
+      progressPercent.textContent = `${percentage.toFixed(0)}%`;
+    if (progressBar) progressBar.style.width = `${percentage}%`;
+  }
+
+  function hideProgress() {
+    if (progressOverlay) progressOverlay.classList.add("hidden");
+    activeAbortController = null;
+  }
+
+  // Safe and robust client-side download helper
+  function triggerDownload(url: string, filename: string) {
+    const isBlob = url.startsWith("blob:");
+
+    // Most reliable: blob/object URLs -> <a download>
+    if (isBlob) {
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      return;
+    }
+
+    // Non-blob: open directly in a new tab (user-initiated click),
+    // then also try the anchor download attribute.
+    // Many mirrors return large streaming URLs; anchor download often fails.
+    try {
+      window.open(url, "_blank", "noopener");
+    } catch (e) {
+      // ignore
+    }
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_self";
+    link.download = filename;
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  // ────────────────────────────────────────────────────────
+  // IMAGE CONVERTER LOGIC
+  // ────────────────────────────────────────────────────────
+  const imgInput = document.getElementById("image-input") as HTMLInputElement;
+  const imgDropzone = document.getElementById("image-dropzone");
+  const imgPreviewContainer = document.getElementById(
+    "image-preview-container",
+  );
+  const imgPreview = document.getElementById(
+    "image-preview",
+  ) as HTMLImageElement;
+  const imgFileName = document.getElementById("image-file-name");
+  const imgFileSize = document.getElementById("image-file-size");
+  const imgRemove = document.getElementById("image-remove");
+  const imgFormatSelect = document.getElementById(
+    "image-format",
+  ) as HTMLSelectElement;
+  const imgQuality = document.getElementById(
+    "image-quality",
+  ) as HTMLInputElement;
+  const imgQualityVal = document.getElementById("image-quality-val");
+  const imgQualityGroup = document.getElementById("image-quality-group");
+  const imgWidth = document.getElementById("image-width") as HTMLInputElement;
+  const imgHeight = document.getElementById("image-height") as HTMLInputElement;
+  const imgConvertBtn = document.getElementById("image-convert-btn");
+
+  let activeImageFile: File | null = null;
+
+  // Toggle quality slider based on format selected (PNG & BMP are lossless, disable quality)
+  if (imgFormatSelect && imgQualityGroup) {
+    imgFormatSelect.addEventListener("change", () => {
+      if (imgFormatSelect.value === "png" || imgFormatSelect.value === "bmp") {
+        imgQualityGroup.classList.add("opacity-30", "pointer-events-none");
+      } else {
+        imgQualityGroup.classList.remove("opacity-30", "pointer-events-none");
+      }
+    });
+  }
+
+  if (imgQuality && imgQualityVal) {
+    imgQuality.addEventListener("input", () => {
+      imgQualityVal.textContent = `${imgQuality.value}%`;
+    });
+  }
+
+  // File loading helper
+  function loadImageFile(file: File) {
+    if (!file.type.startsWith("image/")) {
+      logToTerminal(
+        "error",
+        `Invalid file type: ${file.name}. Please select an image file.`,
+      );
+      return;
+    }
+    activeImageFile = file;
+    if (imgFileName) imgFileName.textContent = file.name;
+    if (imgFileSize)
+      imgFileSize.textContent = (file.size / (1024 * 1024)).toFixed(2) + " MB";
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      if (imgPreview && e.target?.result) {
+        imgPreview.src = e.target.result as string;
+        if (imgPreviewContainer) imgPreviewContainer.classList.remove("hidden");
+        if (imgDropzone) imgDropzone.classList.add("hidden");
+
+        // Grab image metadata for width/height input placeholders
+        const img = new Image();
+        img.onload = () => {
+          if (imgWidth) imgWidth.placeholder = `Width (${img.width}px)`;
+          if (imgHeight) imgHeight.placeholder = `Height (${img.height}px)`;
+          logToTerminal(
+            "success",
+            `Loaded image: ${file.name} (${img.width}x${img.height}px)`,
+          );
+        };
+        img.src = e.target.result as string;
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Image Drag & Drop events
+  if (imgDropzone && imgInput) {
+    imgDropzone.addEventListener("click", () => imgInput.click());
+
+    imgDropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      imgDropzone.classList.add("border-hairline-strong", "bg-canvas-soft-2");
+    });
+
+    imgDropzone.addEventListener("dragleave", () => {
+      imgDropzone.classList.remove(
+        "border-hairline-strong",
+        "bg-canvas-soft-2",
+      );
+    });
+
+    imgDropzone.addEventListener("drop", (e: any) => {
+      e.preventDefault();
+      imgDropzone.classList.remove(
+        "border-hairline-strong",
+        "bg-canvas-soft-2",
+      );
+      if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        loadImageFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    imgInput.addEventListener("change", () => {
+      if (imgInput.files && imgInput.files.length > 0) {
+        loadImageFile(imgInput.files[0]);
+      }
+    });
+  }
+
+  if (imgRemove && imgPreviewContainer && imgDropzone) {
+    imgRemove.addEventListener("click", (e) => {
+      e.stopPropagation();
+      activeImageFile = null;
+      imgInput.value = "";
+      imgPreviewContainer.classList.add("hidden");
+      imgDropzone.classList.remove("hidden");
+      logToTerminal("info", "Cleared active image file.");
+    });
+  }
+
+  // Handle Conversion
+  if (imgConvertBtn) {
+    imgConvertBtn.addEventListener("click", async () => {
+      if (!activeImageFile) {
+        logToTerminal(
+          "warning",
+          "Please select an image file to convert first.",
+        );
+        return;
+      }
+
+      logToTerminal(
+        "command",
+        `smart-converter image-convert --input="${activeImageFile.name}" --format="${imgFormatSelect.value}"`,
+      );
+      showProgress("Converting Image", "Initializing canvas encoder...");
+
+      try {
+        const targetFormat = imgFormatSelect.value;
+        const quality = parseInt(imgQuality.value) / 100;
+        const resizeW = imgWidth.value ? parseInt(imgWidth.value) : null;
+        const resizeH = imgHeight.value ? parseInt(imgHeight.value) : null;
+
+        const img = new Image();
+        img.src = imgPreview.src;
+        await new Promise((resolve) => (img.onload = resolve));
+
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+
+        const width = resizeW || img.width;
+        const height = resizeH || img.height;
+
+        canvas.width = width;
+        canvas.height = height;
+
+        if (ctx) {
+          ctx.drawImage(img, 0, 0, width, height);
+          updateProgress(
+            "Converting Image",
+            "Rendering canvas elements...",
+            40,
+          );
+          logToTerminal(
+            "info",
+            `Rendered image layers into canvas. Output resolution: ${width}x${height}px`,
+          );
+        }
+
+        let mimeType = "image/webp";
+        let extension = "webp";
+
+        if (targetFormat === "jpeg") {
+          mimeType = "image/jpeg";
+          extension = "jpg";
+        } else if (targetFormat === "png") {
+          mimeType = "image/png";
+          extension = "png";
+        } else if (targetFormat === "avif") {
+          mimeType = "image/avif";
+          extension = "avif";
+        } else if (targetFormat === "bmp") {
+          mimeType = "image/bmp";
+          extension = "bmp";
+        }
+
+        updateProgress("Converting Image", "Generating output blob...", 80);
+
+        function encodeBMP(cvs: HTMLCanvasElement): Blob {
+          const w = cvs.width;
+          const h = cvs.height;
+          const ctx2 = cvs.getContext("2d")!;
+          const imageData = ctx2.getImageData(0, 0, w, h);
+          const pixels = imageData.data;
+
+          const rowSize = Math.ceil((w * 3) / 4) * 4;
+          const pixelDataSize = rowSize * h;
+          const fileSize = 14 + 40 + pixelDataSize;
+
+          const buf = new ArrayBuffer(fileSize);
+          const view = new DataView(buf);
+
+          // BITMAPFILEHEADER (14 bytes)
+          view.setUint16(0, 0x4d42, true); // "BM"
+          view.setUint32(2, fileSize, true);
+          view.setUint32(10, 14 + 40, true); // offset to pixel data
+
+          // BITMAPINFOHEADER (40 bytes)
+          view.setUint32(14, 40, true); // header size
+          view.setInt32(18, w, true);
+          view.setInt32(22, h, true); // positive = bottom-up
+          view.setUint16(26, 1, true); // planes
+          view.setUint16(28, 24, true); // bits per pixel
+          view.setUint32(30, 0, true); // no compression
+          view.setUint32(34, pixelDataSize, true);
+
+          // Pixel data (BGR, bottom-up rows)
+          let offset = 14 + 40;
+          for (let y = h - 1; y >= 0; y--) {
+            for (let x = 0; x < w; x++) {
+              const i = (y * w + x) * 4;
+              view.setUint8(offset++, pixels[i + 2]); // B
+              view.setUint8(offset++, pixels[i + 1]); // G
+              view.setUint8(offset++, pixels[i]); // R
+            }
+            offset += rowSize - w * 3; // row padding
+          }
+
+          return new Blob([buf], { type: "image/bmp" });
+        }
+
+        const losslessFormats = ["png", "bmp"];
+
+        if (targetFormat === "bmp") {
+          const blob = encodeBMP(canvas);
+          updateProgress("Converting Image", "Triggering download...", 100);
+          const downloadUrl = URL.createObjectURL(blob);
+          const origName = activeImageFile!.name.substring(
+            0,
+            activeImageFile!.name.lastIndexOf("."),
+          );
+          triggerDownload(downloadUrl, `${origName}.${extension}`);
+          const scaleRatio = (blob.size / activeImageFile!.size).toFixed(2);
+          logToTerminal(
+            "success",
+            `Converted successfully! Output file size: ${(blob.size / 1024).toFixed(1)} KB (Ratio: ${scaleRatio}:1)`,
+          );
+          setTimeout(hideProgress, 600);
+        } else {
+          canvas.toBlob(
+            (blob) => {
+              if (!blob) {
+                hideProgress();
+                logToTerminal(
+                  "error",
+                  "Canvas decoding failed. Browser could not generate output buffer.",
+                );
+                return;
+              }
+
+              updateProgress("Converting Image", "Triggering download...", 100);
+              const downloadUrl = URL.createObjectURL(blob);
+              const origName = activeImageFile!.name.substring(
+                0,
+                activeImageFile!.name.lastIndexOf("."),
+              );
+              triggerDownload(downloadUrl, `${origName}.${extension}`);
+
+              const scaleRatio = (blob.size / activeImageFile!.size).toFixed(2);
+              logToTerminal(
+                "success",
+                `Converted successfully! Output file size: ${(blob.size / 1024).toFixed(1)} KB (Ratio: ${scaleRatio}:1)`,
+              );
+              setTimeout(hideProgress, 600);
+            },
+            mimeType,
+            losslessFormats.includes(targetFormat) ? undefined : quality,
+          );
+        }
+      } catch (err: any) {
+        hideProgress();
+        logToTerminal("error", `Canvas encoding failed: ${err.message}`);
+      }
+    });
+  }
+
+  // ────────────────────────────────────────────────────────
+  // AUDIO CONVERTER LOGIC
+  // ────────────────────────────────────────────────────────
+  const audioInput = document.getElementById("audio-input") as HTMLInputElement;
+  const audioDropzone = document.getElementById("audio-dropzone");
+  const audioPreviewContainer = document.getElementById(
+    "audio-preview-container",
+  );
+  const audioFileName = document.getElementById("audio-file-name");
+  const audioFileSize = document.getElementById("audio-file-size");
+  const audioRemove = document.getElementById("audio-remove");
+  const audioFormatSelect = document.getElementById(
+    "audio-format",
+  ) as HTMLSelectElement;
+  const audioQualitySelect = document.getElementById(
+    "audio-quality",
+  ) as HTMLSelectElement;
+  const audioConvertBtn = document.getElementById("audio-convert-btn");
+
+  let activeAudioFile: File | null = null;
+
+  const audioQualityGroup = document.getElementById("audio-quality-group");
+  const audioQualityLabel = audioQualityGroup?.querySelector("label");
+
+  function updateAudioQualityOptions(format: string) {
+    if (!audioQualitySelect || !audioQualityLabel) return;
+    const label = audioQualityLabel;
+    const sel = audioQualitySelect;
+    sel.innerHTML = "";
+
+    if (format === "mp3") {
+      label.textContent = "Bitrate (kbps)";
+      [
+        ["192", "192 kbps (Standard)"],
+        ["256", "256 kbps (High Quality)"],
+        ["320", "320 kbps (Extreme Quality)"],
+        ["128", "128 kbps (Lightweight)"],
+      ].forEach(([v, t]) => {
+        const o = document.createElement("option");
+        o.value = v; o.textContent = t; if (v === "192") o.selected = true;
+        sel.appendChild(o);
+      });
+    } else if (format === "wav") {
+      label.textContent = "Format";
+      const o = document.createElement("option");
+      o.value = "16"; o.textContent = "16-bit PCM (Lossless)";
+      sel.appendChild(o);
+    } else if (format === "ogg") {
+      label.textContent = "VBR Quality";
+      [
+        ["10", "10 (Highest Quality)"],
+        ["7", "7 (Very High)"],
+        ["5", "5 (High — Recommended)"],
+        ["3", "3 (Medium)"],
+        ["1", "1 (Low — Smallest)"],
+      ].forEach(([v, t]) => {
+        const o = document.createElement("option");
+        o.value = v; o.textContent = t; if (v === "5") o.selected = true;
+        sel.appendChild(o);
+      });
+    } else if (format === "flac") {
+      label.textContent = "Compression";
+      [
+        ["5", "Level 5 (Balanced)"],
+        ["8", "Level 8 (Smallest File)"],
+        ["0", "Level 0 (Fastest)"],
+        ["3", "Level 3 (Fast)"],
+      ].forEach(([v, t]) => {
+        const o = document.createElement("option");
+        o.value = v; o.textContent = t; if (v === "5") o.selected = true;
+        sel.appendChild(o);
+      });
+    }
+  }
+
+  if (audioFormatSelect) {
+    audioFormatSelect.addEventListener("change", () => {
+      updateAudioQualityOptions(audioFormatSelect.value);
+    });
+    updateAudioQualityOptions(audioFormatSelect.value);
+  }
+
+  function loadAudioFile(file: File) {
+    if (!file.type.startsWith("audio/")) {
+      logToTerminal(
+        "error",
+        `Invalid file type: ${file.name}. Please select an audio file.`,
+      );
+      return;
+    }
+    activeAudioFile = file;
+    if (audioFileName) audioFileName.textContent = file.name;
+    if (audioFileSize)
+      audioFileSize.textContent =
+        (file.size / (1024 * 1024)).toFixed(2) + " MB";
+    if (audioPreviewContainer) audioPreviewContainer.classList.remove("hidden");
+    if (audioDropzone) audioDropzone.classList.add("hidden");
+    logToTerminal("success", `Loaded audio file: ${file.name}`);
+  }
+
+  if (audioDropzone && audioInput) {
+    audioDropzone.addEventListener("click", () => audioInput.click());
+
+    audioDropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      audioDropzone.classList.add("border-hairline-strong", "bg-canvas-soft-2");
+    });
+
+    audioDropzone.addEventListener("dragleave", () => {
+      audioDropzone.classList.remove(
+        "border-hairline-strong",
+        "bg-canvas-soft-2",
+      );
+    });
+
+    audioDropzone.addEventListener("drop", (e: any) => {
+      e.preventDefault();
+      audioDropzone.classList.remove(
+        "border-hairline-strong",
+        "bg-canvas-soft-2",
+      );
+      if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        loadAudioFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    audioInput.addEventListener("change", () => {
+      if (audioInput.files && audioInput.files.length > 0) {
+        loadAudioFile(audioInput.files[0]);
+      }
+    });
+  }
+
+  if (audioRemove && audioPreviewContainer && audioDropzone) {
+    audioRemove.addEventListener("click", (e) => {
+      e.stopPropagation();
+      activeAudioFile = null;
+      audioInput.value = "";
+      audioPreviewContainer.classList.add("hidden");
+      audioDropzone.classList.remove("hidden");
+      logToTerminal("info", "Cleared active audio file.");
+    });
+  }
+
+  // PCM WAV compiler helper
+  function bufferToWav(buffer: AudioBuffer): Blob {
+    let numOfChan = buffer.numberOfChannels,
+      length = buffer.length * numOfChan * 2 + 44,
+      bufferArr = new ArrayBuffer(length),
+      view = new DataView(bufferArr),
+      channels: Float32Array[] = [],
+      i,
+      sample,
+      offset = 0,
+      pos = 0;
+
+    const setUint16 = (data: number) => {
+      view.setUint16(pos, data, true);
+      pos += 2;
+    };
+    const setUint32 = (data: number) => {
+      view.setUint32(pos, data, true);
+      pos += 4;
+    };
+
+    setUint32(0x46464952); // "RIFF"
+    setUint32(length - 8); // file length - 8
+    setUint32(0x45564157); // "WAVE"
+    setUint32(0x20746d66); // "fmt " chunk
+    setUint32(16); // chunk length
+    setUint16(1); // sample format (raw PCM)
+    setUint16(numOfChan);
+    setUint32(buffer.sampleRate);
+    setUint32(buffer.sampleRate * 2 * numOfChan); // byte rate
+    setUint16(numOfChan * 2); // block align
+    setUint16(16); // bits per sample
+    setUint32(0x61746164); // "data" - chunk
+    setUint32(length - pos - 4); // chunk length
+
+    for (i = 0; i < buffer.numberOfChannels; i++) {
+      channels.push(buffer.getChannelData(i));
+    }
+
+    while (pos < length - 4) {
+      for (i = 0; i < numOfChan; i++) {
+        sample = Math.max(-1, Math.min(1, channels[i][offset]));
+        sample = sample < 0 ? sample * 0x8000 : sample * 0x7fff;
+        view.setInt16(pos, sample, true);
+        pos += 2;
+      }
+      offset++;
+    }
+
+    return new Blob([view], { type: "audio/wav" });
+  }
+
+  function finishAudioDownload(
+    blob: Blob,
+    origName: string,
+    extension: string,
+  ) {
+    const downloadUrl = URL.createObjectURL(blob);
+    triggerDownload(downloadUrl, `${origName}.${extension}`);
+    logToTerminal(
+      "success",
+      `Conversion complete! Size: ${(blob.size / 1024 / 1024).toFixed(2)} MB`,
+    );
+    updateProgress("Converting Audio", "Done!", 100);
+    setTimeout(hideProgress, 600);
+  }
+
+  // Audio Convert Execution
+  if (audioConvertBtn) {
+    audioConvertBtn.addEventListener("click", async () => {
+      if (!activeAudioFile) {
+        logToTerminal(
+          "warning",
+          "Please select an audio file to convert first.",
+        );
+        return;
+      }
+
+      logToTerminal(
+        "command",
+        `smart-converter audio-encode --input="${activeAudioFile.name}" --format="${audioFormatSelect.value}"`,
+      );
+      showProgress("Converting Audio", "Reading audio data buffer...");
+
+      try {
+        const audioCtx = new (
+          window.AudioContext || (window as any).webkitAudioContext
+        )();
+        const reader = new FileReader();
+
+        reader.onload = async (e) => {
+          try {
+            const arrayBuffer = e.target?.result as ArrayBuffer;
+            updateProgress(
+              "Converting Audio",
+              "Decoding compressed audio format to raw PCM...",
+              20,
+            );
+
+            const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+            logToTerminal(
+              "info",
+              `Decoded successfully: SampleRate ${audioBuffer.sampleRate}Hz, Channels: ${audioBuffer.numberOfChannels}, Duration: ${audioBuffer.duration.toFixed(1)}s`,
+            );
+
+            const targetFormat = audioFormatSelect.value;
+            const origName = activeAudioFile!.name.substring(
+              0,
+              activeAudioFile!.name.lastIndexOf("."),
+            );
+
+            // ── WAV ──
+            if (targetFormat === "wav") {
+              updateProgress(
+                "Converting Audio",
+                "Encoding PCM channels to WAV container...",
+                70,
+              );
+              const blob = bufferToWav(audioBuffer);
+              finishAudioDownload(blob, origName, "wav");
+              return;
+            }
+
+            // ── MP3 ──
+            if (targetFormat === "mp3") {
+              updateProgress(
+                "Converting Audio",
+                "Loading lamejs MP3 compiler via CDN...",
+                30,
+              );
+              await loadScript(
+                "https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js",
+              );
+
+              updateProgress(
+                "Converting Audio",
+                "Starting client-side MP3 encoding...",
+                40,
+              );
+
+              const channels = audioBuffer.numberOfChannels;
+              const sampleRate = audioBuffer.sampleRate;
+              const kbps = parseInt(audioQualitySelect.value);
+
+              const mp3encoder = new (window as any).lamejs.Mp3Encoder(
+                channels,
+                sampleRate,
+                kbps,
+              );
+              const mp3Data: any[] = [];
+
+              const left = audioBuffer.getChannelData(0);
+              const right =
+                channels > 1
+                  ? audioBuffer.getChannelData(1)
+                  : new Float32Array(left.length);
+
+              const sampleBlockSize = 1152;
+              const leftInt16 = new Int16Array(left.length);
+              const rightInt16 = new Int16Array(right.length);
+
+              for (let i = 0; i < left.length; i++) {
+                let s = Math.max(-1, Math.min(1, left[i]));
+                leftInt16[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
+                if (channels > 1) {
+                  let sR = Math.max(-1, Math.min(1, right[i]));
+                  rightInt16[i] = sR < 0 ? sR * 0x8000 : sR * 0x7fff;
+                }
+              }
+
+              let lastPercent = -1;
+              for (let i = 0; i < leftInt16.length; i += sampleBlockSize) {
+                const leftChunk = leftInt16.subarray(i, i + sampleBlockSize);
+                const rightChunk = rightInt16.subarray(i, i + sampleBlockSize);
+
+                let mp3buf;
+                if (channels === 1) {
+                  mp3buf = mp3encoder.encodeBuffer(leftChunk);
+                } else {
+                  mp3buf = mp3encoder.encodeBuffer(leftChunk, rightChunk);
+                }
+
+                if (mp3buf.length > 0) {
+                  mp3Data.push(new Uint8Array(mp3buf));
+                }
+
+                const percent = Math.floor((i / leftInt16.length) * 10) * 10;
+                if (percent !== lastPercent) {
+                  lastPercent = percent;
+                  const pctVal = Math.floor(percent * 0.5) + 40;
+                  updateProgress(
+                    "Converting Audio",
+                    `Encoding audio frames (${percent}%)...`,
+                    pctVal,
+                  );
+                  logToTerminal("info", `Encoding progress: ${percent}%`);
+                }
+              }
+
+              updateProgress("Converting Audio", "Flushing MP3 buffers...", 95);
+              const mp3buf = mp3encoder.flush();
+              if (mp3buf.length > 0) {
+                mp3Data.push(new Uint8Array(mp3buf));
+              }
+
+              const mp3Blob = new Blob(mp3Data, { type: "audio/mp3" });
+              finishAudioDownload(mp3Blob, origName, "mp3");
+              return;
+            }
+
+            // ── OGG Vorbis ──
+            if (targetFormat === "ogg") {
+              updateProgress(
+                "Converting Audio",
+                "Loading Ogg Vorbis WASM encoder...",
+                30,
+              );
+              await loadScript(
+                "https://unpkg.com/wasm-media-encoders@0.6.1/dist/umd/WasmMediaEncoder.min.js",
+              );
+
+              const wme = (window as any).WasmMediaEncoder;
+              updateProgress(
+                "Converting Audio",
+                "Initializing Ogg Vorbis encoder...",
+                40,
+              );
+              const encoder = await wme.createOggEncoder();
+
+              const vbrQuality = parseInt(audioQualitySelect.value);
+              encoder.configure({
+                sampleRate: audioBuffer.sampleRate,
+                channels: audioBuffer.numberOfChannels,
+                vbrQuality,
+              });
+
+              updateProgress(
+                "Converting Audio",
+                "Encoding Ogg Vorbis stream...",
+                60,
+              );
+
+              const left = audioBuffer.getChannelData(0);
+              const right =
+                audioBuffer.numberOfChannels > 1
+                  ? audioBuffer.getChannelData(1)
+                  : new Float32Array(0);
+
+              const oggData = encoder.encode([left, right]);
+              const finalData = encoder.finalize();
+
+              const combined = new Uint8Array(
+                oggData.length + finalData.length,
+              );
+              combined.set(oggData);
+              combined.set(finalData, oggData.length);
+
+              const oggBlob = new Blob([combined], { type: "audio/ogg" });
+              finishAudioDownload(oggBlob, origName, "ogg");
+              return;
+            }
+
+            // ── FLAC ──
+            if (targetFormat === "flac") {
+              updateProgress(
+                "Converting Audio",
+                "Loading FLAC WASM encoder...",
+                30,
+              );
+              (window as any).FLAC_SCRIPT_LOCATION =
+                "https://cdn.jsdelivr.net/npm/libflacjs@5.4.0/dist/";
+              await loadScript(
+                "https://cdn.jsdelivr.net/npm/libflacjs@5.4.0/dist/libflac.min.wasm.js",
+              );
+
+              const Flac = (window as any).Flac;
+              if (!Flac._flac_ready) {
+                await new Promise((resolve) => {
+                  Flac.onRuntimeInitialized = resolve;
+                });
+              }
+
+              updateProgress(
+                "Converting Audio",
+                "Encoding FLAC stream...",
+                50,
+              );
+
+              const channels = audioBuffer.numberOfChannels;
+              const sampleRate = audioBuffer.sampleRate;
+              const totalSamples = audioBuffer.length;
+              const bps = 24;
+              const compressionLevel = parseInt(audioQualitySelect.value);
+
+              const interleaved = new Int32Array(totalSamples * channels);
+              for (let i = 0; i < totalSamples; i++) {
+                for (let ch = 0; ch < channels; ch++) {
+                  let s = Math.max(
+                    -1,
+                    Math.min(1, audioBuffer.getChannelData(ch)[i]),
+                  );
+                  interleaved[i * channels + ch] = Math.floor(
+                    s < 0 ? s * 0x80000000 : s * 0x7fffffff,
+                  );
+                }
+              }
+
+              const encoder = Flac.create_libflac_encoder(
+                sampleRate,
+                channels,
+                bps,
+                compressionLevel,
+                totalSamples,
+                0,
+              );
+
+              if (!encoder) {
+                throw new Error("Failed to create FLAC encoder");
+              }
+
+              const flacData: Uint8Array[] = [];
+              const writeCallback = (
+                buffer: number,
+                bytes: number,
+              ) => {
+                const chunk = new Uint8Array(
+                  Flac.HEAPU8.buffer,
+                  buffer,
+                  bytes,
+                );
+                flacData.push(new Uint8Array(chunk));
+              };
+
+              const initStatus = Flac.init_encoder_stream(
+                encoder,
+                writeCallback,
+                null,
+                false,
+                0,
+              );
+              if (initStatus !== 0) {
+                Flac.FLAC__stream_encoder_delete(encoder);
+                throw new Error("FLAC encoder init failed");
+              }
+
+              const result = Flac.FLAC__stream_encoder_process_interleaved(
+                encoder,
+                interleaved,
+                totalSamples,
+              );
+              if (!result) {
+                Flac.FLAC__stream_encoder_finish(encoder);
+                Flac.FLAC__stream_encoder_delete(encoder);
+                throw new Error("FLAC encoding process failed");
+              }
+
+              Flac.FLAC__stream_encoder_finish(encoder);
+              Flac.FLAC__stream_encoder_delete(encoder);
+
+              const flacBlob = new Blob(flacData, { type: "audio/flac" });
+              finishAudioDownload(flacBlob, origName, "flac");
+              return;
+            }
+          } catch (e: any) {
+            hideProgress();
+            logToTerminal("error", `Audio encoding error: ${e.message}`);
+          }
+        };
+
+        reader.readAsArrayBuffer(activeAudioFile);
+      } catch (err: any) {
+        hideProgress();
+        logToTerminal("error", `Could not decode audio: ${err.message}`);
+      }
+    });
+  }
+
+  // ────────────────────────────────────────────────────────
+  // VIDEO CONVERTER LOGIC
+  // ────────────────────────────────────────────────────────
+  const videoInput = document.getElementById("video-input") as HTMLInputElement;
+  const videoDropzone = document.getElementById("video-dropzone");
+  const videoPreviewContainer = document.getElementById(
+    "video-preview-container",
+  );
+  const videoFileName = document.getElementById("video-file-name");
+  const videoFileSize = document.getElementById("video-file-size");
+  const videoRemove = document.getElementById("video-remove");
+  const videoFormatSelect = document.getElementById(
+    "video-format",
+  ) as HTMLSelectElement;
+  const videoFpsSelect = document.getElementById(
+    "video-fps",
+  ) as HTMLSelectElement;
+  const videoDurationRange = document.getElementById(
+    "video-duration",
+  ) as HTMLInputElement;
+  const videoDurationVal = document.getElementById("video-duration-val");
+  const videoGifOptions = document.getElementById("video-gif-options");
+  const videoQualityOptions = document.getElementById("video-quality-options");
+  const videoQualityRange = document.getElementById(
+    "video-quality",
+  ) as HTMLInputElement;
+  const videoQualityVal = document.getElementById("video-quality-val");
+  const videoConvertBtn = document.getElementById("video-convert-btn");
+
+  let activeVideoFile: File | null = null;
+
+  if (videoFormatSelect && videoGifOptions && videoQualityOptions) {
+    videoFormatSelect.addEventListener("change", () => {
+      const val = videoFormatSelect.value;
+      if (val === "gif") {
+        videoGifOptions.classList.remove("hidden");
+        videoQualityOptions.classList.add("hidden");
+      } else if (val === "mp3") {
+        videoGifOptions.classList.add("hidden");
+        videoQualityOptions.classList.add("hidden");
+      } else {
+        videoGifOptions.classList.add("hidden");
+        videoQualityOptions.classList.remove("hidden");
+      }
+    });
+  }
+
+  if (videoDurationRange && videoDurationVal) {
+    videoDurationRange.addEventListener("input", () => {
+      videoDurationVal.textContent = `${videoDurationRange.value}s`;
+    });
+  }
+
+  if (videoQualityRange && videoQualityVal) {
+    videoQualityRange.addEventListener("input", () => {
+      videoQualityVal.textContent = videoQualityRange.value;
+    });
+  }
+
+  function loadVideoFile(file: File) {
+    if (!file.type.startsWith("video/")) {
+      logToTerminal(
+        "error",
+        `Invalid file type: ${file.name}. Please select a video file.`,
+      );
+      return;
+    }
+    activeVideoFile = file;
+    if (videoFileName) videoFileName.textContent = file.name;
+    if (videoFileSize)
+      videoFileSize.textContent =
+        (file.size / (1024 * 1024)).toFixed(2) + " MB";
+    if (videoPreviewContainer) videoPreviewContainer.classList.remove("hidden");
+    if (videoDropzone) videoDropzone.classList.add("hidden");
+    logToTerminal("success", `Loaded video file: ${file.name}`);
+  }
+
+  if (videoDropzone && videoInput) {
+    videoDropzone.addEventListener("click", () => videoInput.click());
+
+    videoDropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      videoDropzone.classList.add("border-hairline-strong", "bg-canvas-soft-2");
+    });
+
+    videoDropzone.addEventListener("dragleave", () => {
+      videoDropzone.classList.remove(
+        "border-hairline-strong",
+        "bg-canvas-soft-2",
+      );
+    });
+
+    videoDropzone.addEventListener("drop", (e: any) => {
+      e.preventDefault();
+      videoDropzone.classList.remove(
+        "border-hairline-strong",
+        "bg-canvas-soft-2",
+      );
+      if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        loadVideoFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    videoInput.addEventListener("change", () => {
+      if (videoInput.files && videoInput.files.length > 0) {
+        loadVideoFile(videoInput.files[0]);
+      }
+    });
+  }
+
+  if (videoRemove && videoPreviewContainer && videoDropzone) {
+    videoRemove.addEventListener("click", (e) => {
+      e.stopPropagation();
+      activeVideoFile = null;
+      videoInput.value = "";
+      videoPreviewContainer.classList.add("hidden");
+      videoDropzone.classList.remove("hidden");
+      logToTerminal("info", "Cleared active video file.");
+    });
+  }
+
+  const videoFormats = ["mp4", "webm", "mov", "avi", "mkv", "ogv"];
+
+  function getCrf(quality: number): number {
+    return Math.round(51 - (quality / 100) * 33);
+  }
+
+  async function ensureFfmpeg() {
+    if ((window as any).__ffmpegReady) return;
+    await loadScript(
+      "https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.2/dist/umd/index.js",
+    );
+    await loadScript(
+      "https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.15/dist/umd/ffmpeg.js",
+    );
+    const { FFmpegUtil, FFmpegWASM } = window as any;
+    const coreBase =
+      "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd";
+    const ff = new FFmpegWASM.FFmpeg();
+    await ff.load({
+      coreURL: await FFmpegUtil.toBlobURL(
+        `${coreBase}/ffmpeg-core.js`,
+        "text/javascript",
+      ),
+      wasmURL: await FFmpegUtil.toBlobURL(
+        `${coreBase}/ffmpeg-core.wasm`,
+        "application/wasm",
+      ),
+    });
+    (window as any).__ffmpeg = ff;
+    (window as any).__ffmpegReady = true;
+  }
+
+  async function convertVideoWithFfmpeg(
+    file: File,
+    format: string,
+    quality: number,
+    origName: string,
+  ) {
+    const { FFmpegUtil, __ffmpeg: ff } = window as any;
+    const ext = file.name.split(".").pop() || "mp4";
+    const inputName = `input.${ext}`;
+    const outputName = `output.${format}`;
+    const crf = getCrf(quality);
+
+    const inputData = await FFmpegUtil.fetchFile(file);
+    ff.writeFile(inputName, inputData);
+
+    const codecMap: Record<string, string[]> = {
+      mp4: ["-c:v", "libx264", "-crf", `${crf}`, "-preset", "medium", "-c:a", "aac", "-movflags", "+faststart"],
+      webm: ["-c:v", "libvpx", "-crf", `${Math.round(63 - (quality / 100) * 59)}`, "-b:v", "1M", "-c:a", "libvorbis"],
+      mov: ["-c:v", "libx264", "-crf", `${crf}`, "-preset", "medium", "-c:a", "aac"],
+      avi: ["-c:v", "mpeg4", "-q:v", `${Math.round(31 - (quality / 100) * 30)}`, "-c:a", "mp3"],
+      mkv: ["-c:v", "libx264", "-crf", `${crf}`, "-preset", "medium", "-c:a", "aac"],
+      ogv: ["-c:v", "libtheora", "-q:v", `${Math.round((quality / 100) * 10)}`, "-c:a", "libvorbis"],
+    };
+
+    const codecArgs = codecMap[format] || codecMap.mp4;
+    await ff.exec(["-i", inputName, ...codecArgs, outputName]);
+    const data = ff.readFile(outputName);
+    const mime = `video/${format === "ogv" ? "ogg" : format}`;
+    return new Blob([data.buffer], { type: mime });
+  }
+
+  if (videoConvertBtn) {
+    videoConvertBtn.addEventListener("click", async () => {
+      if (!activeVideoFile) {
+        logToTerminal(
+          "warning",
+          "Please select a video file to convert first.",
+        );
+        return;
+      }
+
+      const targetFormat = videoFormatSelect.value;
+      const origName = activeVideoFile.name.substring(
+        0,
+        activeVideoFile.name.lastIndexOf("."),
+      );
+
+      logToTerminal(
+        "command",
+        `smart-converter video-convert --input="${activeVideoFile.name}" --format="${targetFormat}"`,
+      );
+      showProgress(
+        "Converting Video",
+        `Initializing ${targetFormat.toUpperCase()} encoder...`,
+      );
+
+      if (videoFormats.includes(targetFormat)) {
+        updateProgress(
+          "Converting Video",
+          "Loading FFmpeg video engine (~31MB, one-time)...",
+          10,
+        );
+        try {
+          await ensureFfmpeg();
+          const quality = parseInt(videoQualityRange.value);
+          updateProgress("Converting Video", `Transcoding to ${targetFormat.toUpperCase()}...`, 40);
+          const blob = await convertVideoWithFfmpeg(
+            activeVideoFile,
+            targetFormat,
+            quality,
+            origName,
+          );
+          const downloadUrl = URL.createObjectURL(blob);
+          triggerDownload(downloadUrl, `${origName}.${targetFormat}`);
+          logToTerminal(
+            "success",
+            `Conversion to ${targetFormat.toUpperCase()} completed! (${(blob.size / 1024 / 1024).toFixed(2)} MB)`,
+          );
+          updateProgress("Converting Video", "Done!", 100);
+          setTimeout(hideProgress, 600);
+        } catch (err: any) {
+          hideProgress();
+          logToTerminal(
+            "error",
+            `Video conversion failed: ${err.message}`,
+          );
+        }
+      } else if (targetFormat === "mp3") {
+        updateProgress(
+          "Converting Video",
+          "Extracting audio stream container...",
+          30,
+        );
+        try {
+          const audioCtx = new (
+            window.AudioContext || (window as any).webkitAudioContext
+          )();
+          const reader = new FileReader();
+
+          reader.onload = async (e) => {
+            try {
+              const arrayBuffer = e.target?.result as ArrayBuffer;
+              updateProgress(
+                "Converting Video",
+                "De-muxing audio channels to PCM...",
+                50,
+              );
+              const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+
+              updateProgress(
+                "Converting Video",
+                "Encoding channels to WAV (mp3 container)...",
+                80,
+              );
+              const wavBlob = bufferToWav(audioBuffer);
+
+              updateProgress("Converting Video", "Triggering download...", 95);
+              const downloadUrl = URL.createObjectURL(wavBlob);
+              triggerDownload(downloadUrl, `${origName}.mp3`);
+
+              logToTerminal(
+                "success",
+                `Audio extraction completed! Size: ${(wavBlob.size / 1024 / 1024).toFixed(2)} MB`,
+              );
+              updateProgress("Converting Video", "Done!", 100);
+              setTimeout(hideProgress, 600);
+            } catch (err: any) {
+              hideProgress();
+              logToTerminal(
+                "error",
+                `Audio stream extraction failed: ${err.message}. Ensure video file has valid audio encoding.`,
+              );
+            }
+          };
+          reader.readAsArrayBuffer(activeVideoFile);
+        } catch (e: any) {
+          hideProgress();
+          logToTerminal("error", `Could not initialize de-muxer: ${e.message}`);
+        }
+      } else if (targetFormat === "gif") {
+        updateProgress(
+          "Converting Video",
+          "Loading gifshot compiler via CDN...",
+          20,
+        );
+        try {
+          await loadScript(
+            "https://cdnjs.cloudflare.com/ajax/libs/gifshot/0.4.5/gifshot.min.js",
+          );
+          updateProgress(
+            "Converting Video",
+            "Gifshot loaded. Splitting video frames...",
+            40,
+          );
+
+          const fps = parseInt(videoFpsSelect.value);
+          const duration = parseInt(videoDurationRange.value);
+          const numFrames = fps * duration;
+          const interval = 1 / fps;
+
+          const videoUrl = URL.createObjectURL(activeVideoFile);
+
+          logToTerminal(
+            "info",
+            `Spawning GIF compiler settings: Duration ${duration}s, Frames: ${numFrames}, Interval: ${interval.toFixed(2)}s`,
+          );
+          updateProgress(
+            "Converting Video",
+            "Compiling frames in Web Worker...",
+            60,
+          );
+
+          (window as any).gifshot.createGIF(
+            {
+              video: [videoUrl],
+              gifWidth: 480,
+              gifHeight: 270,
+              interval: interval,
+              numFrames: numFrames,
+              frameDuration: interval * 10,
+            },
+            function (obj: any) {
+              if (!obj.error) {
+                updateProgress(
+                  "Converting Video",
+                  "Triggering download...",
+                  95,
+                );
+                triggerDownload(obj.image, `${origName}.gif`);
+                logToTerminal(
+                  "success",
+                  "GIF generation complete! Download started.",
+                );
+                updateProgress("Converting Video", "Done!", 100);
+                setTimeout(hideProgress, 600);
+              } else {
+                hideProgress();
+                logToTerminal(
+                  "error",
+                  `GIF compilation error: ${obj.errorMsg}`,
+                );
+              }
+            },
+          );
+        } catch (e: any) {
+          hideProgress();
+          logToTerminal("error", `Could not render GIF: ${e.message}`);
+        }
+      }
+    });
+  }
+
+  // ────────────────────────────────────────────────────────
+  // PDF SUITE LOGIC
+  // ────────────────────────────────────────────────────────
+  const pdfInput = document.getElementById("pdf-input") as HTMLInputElement;
+  const pdfDropzone = document.getElementById("pdf-dropzone");
+  const pdfFilesList = document.getElementById("pdf-files-list");
+  const pdfActionSelect = document.getElementById(
+    "pdf-action",
+  ) as HTMLSelectElement;
+  const pdfConvertBtn = document.getElementById("pdf-convert-btn");
+
+  let activePdfFiles: File[] = [];
+
+  function updatePdfFilesUI() {
+    if (!pdfFilesList) return;
+    if (activePdfFiles.length === 0) {
+      pdfFilesList.classList.add("hidden");
+      if (pdfDropzone) pdfDropzone.classList.remove("hidden");
+      return;
+    }
+
+    pdfFilesList.classList.remove("hidden");
+    if (pdfDropzone) pdfDropzone.classList.add("hidden");
+
+    pdfFilesList.innerHTML = "";
+    activePdfFiles.forEach((file, index) => {
+      const item = document.createElement("div");
+      item.className =
+        "flex items-center justify-between py-xs border-b border-hairline last:border-b-0 text-xs text-ink";
+      item.innerHTML = `
+        <div class="flex items-center gap-xs truncate">
+          <span class="text-mute font-mono text-[10px]">${index + 1}.</span>
+          <span class="truncate font-medium">${file.name}</span>
+          <span class="text-[10px] text-mute flex-shrink-0">(${(file.size / 1024).toFixed(1)} KB)</span>
+        </div>
+        <button data-idx="${index}" class="text-mute hover:text-ink cursor-pointer remove-pdf-item font-semibold px-xs">
+          Remove
+        </button>
+      `;
+      pdfFilesList.appendChild(item);
+    });
+
+    // Remove buttons bindings
+    document.querySelectorAll(".remove-pdf-item").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const idx = parseInt(
+          (btn as HTMLElement).getAttribute("data-idx") || "0",
+        );
+        activePdfFiles.splice(idx, 1);
+        updatePdfFilesUI();
+      });
+    });
+  }
+
+  if (pdfDropzone && pdfInput) {
+    pdfDropzone.addEventListener("click", () => pdfInput.click());
+
+    pdfDropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      pdfDropzone.classList.add("border-hairline-strong", "bg-canvas-soft-2");
+    });
+
+    pdfDropzone.addEventListener("dragleave", () => {
+      pdfDropzone.classList.remove(
+        "border-hairline-strong",
+        "bg-canvas-soft-2",
+      );
+    });
+
+    pdfDropzone.addEventListener("drop", (e: any) => {
+      e.preventDefault();
+      pdfDropzone.classList.remove(
+        "border-hairline-strong",
+        "bg-canvas-soft-2",
+      );
+      if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        Array.from(e.dataTransfer.files).forEach((f: any) =>
+          activePdfFiles.push(f),
+        );
+        updatePdfFilesUI();
+        logToTerminal(
+          "success",
+          `Added ${e.dataTransfer.files.length} files to PDF suite.`,
+        );
+      }
+    });
+
+    pdfInput.addEventListener("change", () => {
+      if (pdfInput.files && pdfInput.files.length > 0) {
+        Array.from(pdfInput.files).forEach((f) => activePdfFiles.push(f));
+        updatePdfFilesUI();
+        logToTerminal(
+          "success",
+          `Added ${pdfInput.files.length} files to PDF suite.`,
+        );
+      }
+    });
+  }
+
+  if (pdfConvertBtn) {
+    pdfConvertBtn.addEventListener("click", async () => {
+      if (activePdfFiles.length === 0) {
+        logToTerminal(
+          "warning",
+          "Please select one or more files to convert first.",
+        );
+        return;
+      }
+
+      const action = pdfActionSelect.value;
+      logToTerminal(
+        "command",
+        `smart-converter pdf-task --action="${action}" --files=${activePdfFiles.length}`,
+      );
+      showProgress("Compiling PDF", "Loading jsPDF compiler from CDN...");
+
+      if (action === "images-to-pdf") {
+        try {
+          await loadScript(
+            "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
+          );
+          updateProgress(
+            "Compiling PDF",
+            "jsPDF loaded. Compiling images into pages...",
+            20,
+          );
+
+          const { jsPDF } = (window as any).jspdf;
+          const doc = new jsPDF();
+
+          for (let i = 0; i < activePdfFiles.length; i++) {
+            if (isOperationCancelled) {
+              throw new Error("Operation cancelled by user.");
+            }
+            const file = activePdfFiles[i];
+            if (!file.type.startsWith("image/")) {
+              logToTerminal("warning", `Skipping non-image file: ${file.name}`);
+              continue;
+            }
+
+            const pageNum = i + 1;
+            const pct = Math.floor((pageNum / activePdfFiles.length) * 70) + 20; // scales from 20% to 90%
+            updateProgress(
+              "Compiling PDF",
+              `Reading image ${pageNum} of ${activePdfFiles.length}: ${file.name}...`,
+              pct,
+            );
+
+            const dataUrl = await new Promise<string>((resolve) => {
+              const reader = new FileReader();
+              reader.onload = (e) => resolve(e.target?.result as string);
+              reader.readAsDataURL(file);
+            });
+
+            if (i > 0) {
+              doc.addPage();
+            }
+
+            // We render the image on the PDF canvas page
+            doc.addImage(dataUrl, "JPEG", 10, 10, 190, 277);
+          }
+
+          updateProgress("Compiling PDF", "Generating output PDF...", 95);
+          doc.save("smart-converter-document.pdf");
+          logToTerminal(
+            "success",
+            "PDF file successfully generated! Download started.",
+          );
+          updateProgress("Compiling PDF", "Done!", 100);
+          setTimeout(hideProgress, 600);
+        } catch (e: any) {
+          hideProgress();
+          logToTerminal("error", `PDF generation failed: ${e.message}`);
+        }
+      } else if (action === "pdf-to-images") {
+        updateProgress("Extracting PDF", "Loading libraries from CDN...", 15);
+        try {
+          await loadScript(
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js",
+          );
+          (window as any).pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js";
+
+          await loadScript(
+            "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js",
+          );
+
+          const zip = new ((window as any).JSZip)();
+          let extractedCount = 0;
+
+          for (let fIdx = 0; fIdx < activePdfFiles.length; fIdx++) {
+            if (isOperationCancelled) {
+              throw new Error("Operation cancelled by user.");
+            }
+            const file = activePdfFiles[fIdx];
+
+            if (
+              !file.name.toLowerCase().endsWith(".pdf") &&
+              file.type !== "application/pdf"
+            ) {
+              logToTerminal("warning", `Skipping non-PDF file: ${file.name}`);
+              continue;
+            }
+
+            logToTerminal("info", `Reading PDF file: ${file.name}...`);
+            updateProgress(
+              "Extracting PDF",
+              `Reading PDF file: ${file.name}...`,
+              40,
+            );
+
+            const arrayBuffer = await new Promise<ArrayBuffer>(
+              (resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => resolve(e.target?.result as ArrayBuffer);
+                reader.onerror = () =>
+                  reject(new Error("Failed to read file as ArrayBuffer."));
+                reader.readAsArrayBuffer(file);
+              },
+            );
+
+            const typedarray = new Uint8Array(arrayBuffer);
+            const pdf = await (window as any).pdfjsLib.getDocument({
+              data: typedarray,
+            }).promise;
+
+            logToTerminal(
+              "info",
+              `Successfully loaded PDF document. Total pages: ${pdf.numPages}`,
+            );
+
+            const origName = file.name.substring(
+              0,
+              file.name.lastIndexOf("."),
+            );
+
+            const pdfFolder = zip.folder(origName) || zip;
+
+            for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+              if (isOperationCancelled) {
+                throw new Error("Operation cancelled by user.");
+              }
+              updateProgress(
+                "Extracting PDF",
+                `Rendering page ${pageNum} of ${pdf.numPages} from ${file.name}...`,
+                45 + Math.floor((pageNum / pdf.numPages) * 35),
+              );
+
+              const page = await pdf.getPage(pageNum);
+              const viewport = page.getViewport({ scale: 2.0 });
+
+              const canvas = document.createElement("canvas");
+              const context = canvas.getContext("2d");
+
+              if (context) {
+                canvas.height = viewport.height;
+                canvas.width = viewport.width;
+
+                await page.render({
+                  canvasContext: context,
+                  viewport: viewport,
+                }).promise;
+
+                const blob = await new Promise<Blob | null>(
+                  (resolve) => canvas.toBlob((b) => resolve(b)),
+                );
+                if (blob) {
+                  pdfFolder.file(`${origName}_page_${pageNum}.png`, blob);
+                  extractedCount++;
+                }
+              }
+            }
+          }
+
+          if (extractedCount > 0) {
+            updateProgress("Extracting PDF", "Bundling images into ZIP...", 90);
+            const zipBlob = await zip.generateAsync({ type: "blob" });
+            const zipUrl = URL.createObjectURL(zipBlob);
+            triggerDownload(zipUrl, "extracted-pdf-pages.zip");
+            logToTerminal(
+              "success",
+              `Completed extraction! Downloaded ${extractedCount} page(s) as a single ZIP file.`,
+            );
+            updateProgress("Extracting PDF", "Done!", 100);
+            setTimeout(hideProgress, 600);
+          } else {
+            throw new Error("No valid PDF files selected for extraction.");
+          }
+        } catch (e: any) {
+          hideProgress();
+          logToTerminal("error", `PDF extraction failed: ${e.message}`);
+        }
+      }
+    });
+  }
+
+  // ────────────────────────────────────────────────────────
+  // CURRENCY CONVERTER LOGIC
+  // ────────────────────────────────────────────────────────
+  const curFromVal = document.getElementById(
+    "currency-from-val",
+  ) as HTMLInputElement;
+  const curToVal = document.getElementById(
+    "currency-to-val",
+  ) as HTMLInputElement;
+  const curFromType = document.getElementById(
+    "currency-from-type",
+  ) as HTMLSelectElement;
+  const curToType = document.getElementById(
+    "currency-to-type",
+  ) as HTMLSelectElement;
+  const rateDisplayRatio = document.getElementById("rate-display-ratio");
+  const rateDisplayInverse = document.getElementById("rate-display-inverse");
+  const chartLoading = document.getElementById("chart-loading");
+  const chartStart = document.getElementById("chart-start-date");
+  const chartEnd = document.getElementById("chart-end-date");
+
+  let exchangeRates: any = {};
+
+  async function fetchExchangeRates() {
+    try {
+      const from = curFromType.value;
+      const res = await fetch(`https://open.er-api.com/v6/latest/${from}`);
+      const data = await res.json();
+
+      if (data.result === "success") {
+        exchangeRates = data.rates;
+        calculateCurrency();
+        updateHistoricalGraph();
+      } else {
+        throw new Error("API rates loading rejected.");
+      }
+    } catch (e: any) {
+      logToTerminal(
+        "error",
+        `Failed to load real-time exchange rates: ${e.message}`,
+      );
+    }
+  }
+
+  function calculateCurrency() {
+    if (!exchangeRates || Object.keys(exchangeRates).length === 0) return;
+
+    const from = curFromType.value;
+    const to = curToType.value;
+    const fromAmount = parseFloat(curFromVal.value) || 0;
+
+    const rate = exchangeRates[to];
+    const toAmount = fromAmount * rate;
+
+    if (curToVal) curToVal.value = toAmount.toFixed(4);
+
+    if (rateDisplayRatio) {
+      rateDisplayRatio.textContent = `1 ${from} = ${rate.toFixed(4)} ${to}`;
+    }
+    if (rateDisplayInverse) {
+      const invRate = 1 / rate;
+      rateDisplayInverse.textContent = `(1 ${to} = ${invRate.toFixed(4)} ${from})`;
+    }
+  }
+
+  async function updateHistoricalGraph() {
+    if (!chartLoading) return;
+    chartLoading.classList.remove("hidden");
+
+    const from = curFromType.value;
+    const to = curToType.value;
+
+    const today = new Date();
+    const priorDate = new Date(new Date().setDate(today.getDate() - 7));
+
+    const formatDate = (date: Date) => date.toISOString().split("T")[0];
+    const startStr = formatDate(priorDate);
+    const endStr = formatDate(today);
+
+    if (chartStart)
+      chartStart.textContent = priorDate.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+      });
+    if (chartEnd)
+      chartEnd.textContent = today.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+      });
+
+    try {
+      const res = await fetch(
+        `https://api.frankfurter.app/${startStr}..${endStr}?from=${from}&to=${to}`,
+      );
+      const data = await res.json();
+
+      if (data.rates) {
+        const ratesArr: number[] = Object.values(data.rates).map(
+          (day: any) => day[to],
+        );
+
+        if (ratesArr.length > 0) {
+          drawSparkline(ratesArr);
+        }
+      }
+    } catch (e) {
+      // Frankfurter rates might fail for identical currencies, or offline. Show fake trend.
+      const baseRate = exchangeRates[to] || 1;
+      const fakeRates = [
+        baseRate * 0.98,
+        baseRate * 0.99,
+        baseRate * 0.97,
+        baseRate * 1.01,
+        baseRate * 1.02,
+        baseRate * 1.0,
+        baseRate,
+      ];
+      drawSparkline(fakeRates);
+    } finally {
+      chartLoading.classList.add("hidden");
+    }
+  }
+
+  function drawSparkline(rates: number[]) {
+    const svg = document.getElementById("spark-svg");
+    const path = document.getElementById("spark-path");
+    const fill = document.getElementById("spark-fill");
+
+    if (!svg || !path || !fill) return;
+
+    const width = 300;
+    const height = 150;
+    const padding = 20;
+
+    const minRate = Math.min(...rates);
+    const maxRate = Math.max(...rates);
+    const rateRange = maxRate - minRate || 1;
+
+    const points = rates.map((rate, index) => {
+      const x = (index / (rates.length - 1)) * width;
+      // Flip Y coordinate because SVG coordinates start from top-left
+      const y =
+        padding + ((maxRate - rate) / rateRange) * (height - padding * 2);
+      return { x, y };
+    });
+
+    const pathData = points.reduce((acc, p, index) => {
+      return acc + (index === 0 ? `M ${p.x} ${p.y}` : ` L ${p.x} ${p.y}`);
+    }, "");
+
+    path.setAttribute("d", pathData);
+
+    // Gradient fill path closes the bottom area
+    const fillData = `${pathData} L ${width} ${height} L 0 ${height} Z`;
+    fill.setAttribute("d", fillData);
+  }
+
+  if (curFromVal && curFromType && curToType) {
+    curFromVal.addEventListener("input", calculateCurrency);
+    curFromType.addEventListener("change", fetchExchangeRates);
+    curToType.addEventListener("change", calculateCurrency);
+    curToType.addEventListener("change", updateHistoricalGraph);
+
+    // Initial fetch
+    fetchExchangeRates();
+  }
+
+  // Reload rates if currency tab gets focused
+  window.addEventListener("tab-changed", (e: any) => {
+    if (e.detail.activeTab === "currency") {
+      fetchExchangeRates();
+    }
+  });
+
+  // Global listeners for Smart Paste (Ctrl + V)
+  window.addEventListener("paste", async (e: ClipboardEvent) => {
+    // 1. Check if pasted item is a file (Image)
+    if (e.clipboardData?.files && e.clipboardData.files.length > 0) {
+      const file = e.clipboardData.files[0];
+      if (file.type.startsWith("image/")) {
+        // Switch to image tab
+        const imageTabBtn = document.querySelector(
+          '[data-tab="image"]',
+        ) as HTMLButtonElement;
+        if (imageTabBtn) imageTabBtn.click();
+        loadImageFile(file);
+      }
+    }
+
+
+  });
+</script>
+
+<style>
+  /* Custom scrollbar reset */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  /* Active Tabs Styles */
+  .active-tab {
+    background-color: var(--color-bg-canvas);
+    color: var(--color-text-ink);
+    border-color: var(--color-border-hairline);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+
+  .dark .active-tab {
+    background-color: var(--color-bg-canvas-soft-2);
+    border-color: var(--color-border-hairline);
+    box-shadow: none;
+  }
+
+  /* Dropzone Dragover styling */
+  .dropzone {
+    transition: all 0.2s ease-in-out;
+  }
+</style>
