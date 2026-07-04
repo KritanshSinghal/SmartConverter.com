@@ -919,6 +919,16 @@
   </div>
 </section>
 
+<!-- Share Toast -->
+<div id="share-toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-canvas border border-hairline rounded-md shadow-level5 px-lg py-sm flex items-center gap-md transition-all duration-300">
+  <span class="text-xs font-medium text-ink whitespace-nowrap">Converted! ✨</span>
+  <a id="share-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-xs h-7 px-sm bg-primary text-on-primary text-[10px] font-semibold rounded-pill hover:opacity-90 transition-opacity no-underline">
+    <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    Share on X
+  </a>
+  <button id="share-close" class="text-mute hover:text-ink text-base cursor-pointer bg-transparent border-none leading-none" aria-label="Close">&times;</button>
+</div>
+
 <!-- Include required client libraries inside browser scope dynamically -->
 <script>
   // Global tab switching functionality
@@ -1297,7 +1307,7 @@
   }
 
   // Safe and robust client-side download helper
-  function triggerDownload(url: string, filename: string) {
+  function triggerDownload(url: string, filename: string, shareMessage?: string) {
     const isBlob = url.startsWith("blob:");
 
     // Most reliable: blob/object URLs -> <a download>
@@ -1310,6 +1320,7 @@
       link.click();
       document.body.removeChild(link);
       setTimeout(() => URL.revokeObjectURL(url), 60000);
+      if (shareMessage) showShareToast(shareMessage);
       return;
     }
 
@@ -1330,7 +1341,32 @@
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    if (shareMessage) showShareToast(shareMessage);
   }
+
+  let shareToastTimer: ReturnType<typeof setTimeout> | null = null;
+
+  function showShareToast(message: string) {
+    const toast = document.getElementById("share-toast");
+    const link = document.getElementById("share-link") as HTMLAnchorElement | null;
+    if (!toast || !link) return;
+
+    const siteUrl = window.location.origin;
+    const text = encodeURIComponent(`${message} ${siteUrl}`);
+    link.href = `https://twitter.com/intent/tweet?text=${text}`;
+    toast.classList.remove("hidden");
+
+    if (shareToastTimer) clearTimeout(shareToastTimer);
+    shareToastTimer = setTimeout(() => toast.classList.add("hidden"), 10000);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("share-close")?.addEventListener("click", () => {
+      const toast = document.getElementById("share-toast");
+      if (toast) toast.classList.add("hidden");
+      if (shareToastTimer) clearTimeout(shareToastTimer);
+    });
+  });
 
   // ────────────────────────────────────────────────────────
   // IMAGE CONVERTER LOGIC
@@ -1580,7 +1616,7 @@
             0,
             activeImageFile!.name.lastIndexOf("."),
           );
-          triggerDownload(downloadUrl, `${origName}.${extension}`);
+          triggerDownload(downloadUrl, `${origName}.${extension}`, `Just converted an image to BMP with @smartconvetr — 100% local, no uploads!`);
           const scaleRatio = (blob.size / activeImageFile!.size).toFixed(2);
           logToTerminal(
             "success",
@@ -1605,7 +1641,7 @@
                 0,
                 activeImageFile!.name.lastIndexOf("."),
               );
-              triggerDownload(downloadUrl, `${origName}.${extension}`);
+              triggerDownload(downloadUrl, `${origName}.${extension}`, `Just converted an image to ${extension.toUpperCase()} with @smartconvetr — 100% local, no uploads!`);
 
               const scaleRatio = (blob.size / activeImageFile!.size).toFixed(2);
               logToTerminal(
@@ -1825,9 +1861,10 @@
     blob: Blob,
     origName: string,
     extension: string,
+    shareMessage?: string,
   ) {
     const downloadUrl = URL.createObjectURL(blob);
-    triggerDownload(downloadUrl, `${origName}.${extension}`);
+    triggerDownload(downloadUrl, `${origName}.${extension}`, shareMessage);
     logToTerminal(
       "success",
       `Conversion complete! Size: ${(blob.size / 1024 / 1024).toFixed(2)} MB`,
@@ -1888,7 +1925,7 @@
                 70,
               );
               const blob = bufferToWav(audioBuffer);
-              finishAudioDownload(blob, origName, "wav");
+              finishAudioDownload(blob, origName, "wav", `Just converted audio to WAV with @smartconvetr — 100% local, no uploads!`);
               return;
             }
 
@@ -1975,7 +2012,7 @@
               }
 
               const mp3Blob = new Blob(mp3Data, { type: "audio/mp3" });
-              finishAudioDownload(mp3Blob, origName, "mp3");
+              finishAudioDownload(mp3Blob, origName, "mp3", `Just converted audio to MP3 with @smartconvetr — 100% local, no uploads!`);
               return;
             }
 
@@ -2027,7 +2064,7 @@
               combined.set(finalData, oggData.length);
 
               const oggBlob = new Blob([combined], { type: "audio/ogg" });
-              finishAudioDownload(oggBlob, origName, "ogg");
+              finishAudioDownload(oggBlob, origName, "ogg", `Just converted audio to OGG with @smartconvetr — 100% local, no uploads!`);
               return;
             }
 
@@ -2129,7 +2166,7 @@
               Flac.FLAC__stream_encoder_delete(encoder);
 
               const flacBlob = new Blob(flacData, { type: "audio/flac" });
-              finishAudioDownload(flacBlob, origName, "flac");
+              finishAudioDownload(flacBlob, origName, "flac", `Just converted audio to FLAC with @smartconvetr — 100% local, no uploads!`);
               return;
             }
           } catch (e: any) {
@@ -2372,7 +2409,7 @@
             origName,
           );
           const downloadUrl = URL.createObjectURL(blob);
-          triggerDownload(downloadUrl, `${origName}.${targetFormat}`);
+          triggerDownload(downloadUrl, `${origName}.${targetFormat}`, `Just converted a video to ${targetFormat.toUpperCase()} with @smartconvetr — 100% local, no uploads!`);
           logToTerminal(
             "success",
             `Conversion to ${targetFormat.toUpperCase()} completed! (${(blob.size / 1024 / 1024).toFixed(2)} MB)`,
@@ -2417,7 +2454,7 @@
 
               updateProgress("Converting Video", "Triggering download...", 95);
               const downloadUrl = URL.createObjectURL(wavBlob);
-              triggerDownload(downloadUrl, `${origName}.mp3`);
+              triggerDownload(downloadUrl, `${origName}.mp3`, `Just extracted audio from a video with @smartconvetr — 100% local, no uploads!`);
 
               logToTerminal(
                 "success",
@@ -2487,7 +2524,7 @@
                   "Triggering download...",
                   95,
                 );
-                triggerDownload(obj.image, `${origName}.gif`);
+                triggerDownload(obj.image, `${origName}.gif`, `Just converted a video to GIF with @smartconvetr — 100% local, no uploads!`);
                 logToTerminal(
                   "success",
                   "GIF generation complete! Download started.",
@@ -2790,7 +2827,7 @@
             updateProgress("Extracting PDF", "Bundling images into ZIP...", 90);
             const zipBlob = await zip.generateAsync({ type: "blob" });
             const zipUrl = URL.createObjectURL(zipBlob);
-            triggerDownload(zipUrl, "extracted-pdf-pages.zip");
+            triggerDownload(zipUrl, "extracted-pdf-pages.zip", `Just extracted pages from a PDF with @smartconvetr — 100% local, no uploads!`);
             logToTerminal(
               "success",
               `Completed extraction! Downloaded ${extractedCount} page(s) as a single ZIP file.`,
