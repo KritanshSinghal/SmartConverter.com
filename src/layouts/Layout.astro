@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import AdUnit from '../components/AdUnit.astro';
 
 interface Props {
 	title?: string;
@@ -126,5 +127,8 @@ const ogImageUrl = `${formattedCanonicalUrl}og-image.png`;
 	</head>
 	<body class="bg-canvas-soft text-body flex flex-col min-h-screen">
 		<slot />
+		<div class="mx-auto w-full max-w-[1200px] px-lg py-xl">
+			<AdUnit />
+		</div>
 	</body>
 </html>
