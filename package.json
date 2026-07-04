@@ -10,12 +10,14 @@
     "build": "astro build",
     "preview": "astro preview",
     "deploy": "astro build && npx wrangler pages deploy dist/ --project-name=smartconvetr",
+    "index-pages": "node scripts/index-pages.js",
     "astro": "astro"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
     "@tailwindcss/vite": "^4.3.2",
     "astro": "^7.0.6",
+    "googleapis": "^173.0.0",
     "tailwindcss": "^4.3.2"
   }
 }
