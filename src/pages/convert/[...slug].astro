@@ -1,0 +1,45 @@
+---
+import ConverterPage from "../../components/ConverterPage.astro"
+import { categories, getCategory, getTool, getAllTools } from "../../data/converters"
+
+export async function getStaticPaths() {
+  const paths: { params: { slug: string }; props: Record<string, unknown> }[] = []
+
+  for (const cat of categories) {
+    paths.push({
+      params: { slug: cat.slug },
+      props: { categorySlug: cat.slug },
+    })
+
+    const tools = getAllTools().filter((t) => t.categorySlug === cat.slug)
+    for (const tool of tools) {
+      paths.push({
+        params: { slug: `${cat.slug}/${tool.slug}` },
+        props: { categorySlug: cat.slug, toolSlug: tool.slug },
+      })
+    }
+  }
+
+  return paths
+}
+
+const slug = Astro.params.slug as string | undefined
+const { categorySlug, toolSlug } = Astro.props as {
+  categorySlug: string
+  toolSlug?: string
+}
+
+const category = getCategory(categorySlug)
+
+if (!category) {
+  return Astro.redirect("/404", 404)
+}
+
+const tool = toolSlug ? getTool(categorySlug, toolSlug) : undefined
+
+if (toolSlug && !tool) {
+  return Astro.redirect("/404", 404)
+}
+---
+
+<ConverterPage category={category} tool={tool} />
