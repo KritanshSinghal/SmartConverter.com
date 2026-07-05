@@ -118,11 +118,12 @@ const ogImageUrl = `${formattedCanonicalUrl}og-image.png`;
 		<!-- Google tag (gtag.js) -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=G-7MP5FYLSML"></script>
 		<script is:inline>
-			window.dataLayer = window.dataLayer || [];
-			function gtag(){dataLayer.push(arguments);}
-			gtag('js', new Date());
-
-			gtag('config', 'G-7MP5FYLSML');
+			if (window.location.hostname === 'smartconvetr.com') {
+				window.dataLayer = window.dataLayer || [];
+				function gtag(){dataLayer.push(arguments);}
+				gtag('js', new Date());
+				gtag('config', 'G-7MP5FYLSML');
+			}
 		</script>
 	</head>
 	<body class="bg-canvas-soft text-body flex flex-col min-h-screen">
